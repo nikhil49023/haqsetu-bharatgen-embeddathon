@@ -17,6 +17,7 @@
 - **Future plans / vision:**
   > Expand from 314 verified schemes and legal rights to all 4,693+ MyScheme entries and state-level circulars, integrate browser-native Web Speech input for low-literacy voice access without adding extra server AI models, and partner with BharatGen to deploy via WhatsApp and CSC kiosks nationwide.
 - **GitHub repository link:** `https://github.com/nikhil49023/haqsetu-bharatgen-embeddathon`
+- **Live demo link:** `https://haqsetu-on9h.onrender.com`
 - **Languages tested on:** `Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Odia, Punjabi, Santali (Ol Chiki), Bodo, English`
 - **Presentation link:** `extra/HaqSetu_Presentation.pptx` inside the repo (or upload to Google Drive set to *"Anyone with the link"*).
 
@@ -36,6 +37,6 @@
    - Scroll to the **Quantitative Benchmark Comparison** card at the bottom:
      - `BM25` Keyword Baseline: **26.7% R@1 | 41.7% R@5 | 0.324 MRR@5**
      - `Param2 (256-d Matryoshka)`: **71.7% R@1 | 91.7% R@5**
-     - `HaqSetu Hybrid` (3-instruction steering + 256→2048 funnel + BM25 RRF + deterministic slot alignment): **Beat single-vector 2048-d with ~100% Recall@5** across 14 scripts.
+     - `HaqSetu Hybrid` (3-instruction steering + 256→2048 funnel + BM25 RRF + deterministic slot alignment): **93.3% Recall@1 | 100.0% Recall@5 | 0.964 MRR@5** across 14 scripts (beating `intfloat/multilingual-e5-large` at `71.7% / 83.3% / 0.763`).
 4. **2:30 – 3:00 | Scale & Launch Readiness:**
-   - Highlight the 314-scheme corpus (64 curated flagship + 250 MyScheme records), `9/9` passing tests, `Dockerfile` / `render.yaml`, and roadmap to 4,693+ schemes + CSC kiosks.
+   - Highlight the 314-scheme corpus (64 curated flagship + 250 MyScheme records), `10/10` passing tests, live Render deployment, `Dockerfile` / `render.yaml`, and roadmap to 4,693+ schemes + CSC kiosks.

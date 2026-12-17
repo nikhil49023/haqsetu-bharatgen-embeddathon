@@ -1,6 +1,7 @@
 # HaqSetu (हक़सेतु) — Cross-Lingual Citizen Rights, Welfare Schemes & Grievance Engine
 
 > **BharatGen Embeddathon 2026 (Techfest, IIT Bombay)**  
+> **Live Demo:** https://haqsetu-on9h.onrender.com  
 > **Single AI Model Guarantee:** `bharatgenai/Param2-Embedding-1.4B` is the **only** AI model used in HaqSetu. No LLMs, no neural re-rankers, no external translation/ASR/OCR models run anywhere in the product.
 
 ---
