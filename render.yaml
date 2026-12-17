@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: haqsetu
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: uvicorn src.backend.main:app --host 0.0.0.0 --port ${PORT:-8000}
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: BHARATGEN_API_KEY
+        sync: false
+      - key: BHARATGEN_API_URL
+        sync: false
+      - key: PARAM2_MODEL_NAME
+        sync: false

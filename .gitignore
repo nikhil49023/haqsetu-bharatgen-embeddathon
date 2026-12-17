@@ -26,6 +26,5 @@ build/
 
 # Local tooling / cache
 .code-review-graph/
-.claude/
-.claude-flow/
+.claude*
 *.log
