@@ -28,3 +28,4 @@ build/
 .code-review-graph/
 .claude*
 *.log
+src/data/corpus_embeddings.npz

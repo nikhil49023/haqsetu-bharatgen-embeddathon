@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,6 +20,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 FRONTEND_INDEX = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
 CORPUS_PATH = DATA_DIR / "corpus.json"
 EMBEDDINGS_PATH = DATA_DIR / "corpus_embeddings.npz"
+EVAL_RESULTS_PATH = Path(__file__).resolve().parent.parent.parent / "evaluation" / "results.md"
 
 PRESET_QUERIES = [
     {"lang": "Hindi", "query": "मेरे पिताजी किसान हैं, 2 एकड़ जमीन है और साल की कमाई 1 लाख है, कौन सी सरकारी योजना मिलेगी?"},
@@ -49,15 +51,90 @@ app.add_middleware(
 client = Param2Client()
 _retriever: HaqSetuRetriever | None = None
 _projector: VectorMapProjector | None = None
+_corpus_count: int = (
+    len(json.loads(CORPUS_PATH.read_text(encoding="utf-8")))
+    if CORPUS_PATH.exists()
+    else 0
+)
 
 
 def _get_engine() -> tuple[HaqSetuRetriever, VectorMapProjector]:
-    global _retriever, _projector
+    global _retriever, _projector, _corpus_count
     if _retriever is None:
         _retriever = HaqSetuRetriever(CORPUS_PATH, EMBEDDINGS_PATH, client)
         _projector = VectorMapProjector(_retriever.emb_summary_2048, _retriever.records)
+        _corpus_count = len(_retriever.records)
     assert _projector is not None
     return _retriever, _projector
+
+
+def _clean_md_cell(cell: str) -> str:
+    return cell.strip().strip("*").strip("`").strip()
+
+
+def _parse_float(cell: str) -> float | str:
+    cleaned = _clean_md_cell(cell).rstrip("%")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return _clean_md_cell(cell)
+
+
+def _parse_eval_results(markdown: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    summary_rows: list[dict[str, Any]] = []
+    per_lang_rows: list[dict[str, Any]] = []
+    section: str | None = None
+
+    for raw_line in markdown.splitlines():
+        line = raw_line.strip()
+        if line.startswith("## "):
+            if "Overall Retrieval Comparison" in line:
+                section = "overall"
+            elif "Per-Language" in line:
+                section = "per_lang"
+            else:
+                section = None
+            continue
+
+        if not line.startswith("|") or re.match(r"^\|\s*:?-{2,}", line):
+            continue
+
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if not cells or cells[0].lower() in {"method", "language"}:
+            continue
+
+        if section == "overall" and len(cells) >= 5:
+            summary_rows.append(
+                {
+                    "method": _clean_md_cell(cells[0]),
+                    "recall_at_1": _parse_float(cells[1]),
+                    "recall_at_5": _parse_float(cells[2]),
+                    "mrr_at_5": _parse_float(cells[3]),
+                    "mean_latency_ms": _parse_float(cells[4]),
+                }
+            )
+        elif section == "per_lang" and len(cells) >= 7:
+            per_lang_rows.append(
+                {
+                    "language": _clean_md_cell(cells[0]),
+                    "queries": _parse_float(cells[1]),
+                    "bm25_mrr_at_5": _parse_float(cells[2]),
+                    "param2_256_mrr_at_5": _parse_float(cells[3]),
+                    "param2_2048_mrr_at_5": _parse_float(cells[4]),
+                    "hybrid_mrr_at_5": _parse_float(cells[5]),
+                    "hybrid_recall_at_5": _parse_float(cells[6]),
+                }
+            )
+        elif section == "per_lang" and len(cells) >= 3:
+            per_lang_rows.append(
+                {
+                    "language": _clean_md_cell(cells[0]),
+                    "bm25_mrr_at_5": _parse_float(cells[1]),
+                    "hybrid_mrr_at_5": _parse_float(cells[2]),
+                }
+            )
+
+    return summary_rows, per_lang_rows
 
 
 class SearchRequest(BaseModel):
@@ -73,14 +150,26 @@ def serve_frontend() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    with CORPUS_PATH.open("r", encoding="utf-8") as f:
-        corpus_count = len(json.load(f))
     return {
         "status": "ok",
         "only_ai_model": client.model,
         "api_configured": client.is_configured,
-        "embeddings_indexed": EMBEDDINGS_PATH.exists(),
-        "corpus_count": corpus_count,
+        "embeddings_indexed": EMBEDDINGS_PATH.exists() or (DATA_DIR / "emb_summary.npz").exists(),
+        "corpus_count": _corpus_count,
+    }
+
+
+@app.get("/api/eval-results")
+def eval_results() -> dict[str, Any]:
+    if not EVAL_RESULTS_PATH.exists():
+        return {"available": False, "markdown": "", "summary": [], "per_language": []}
+    markdown = EVAL_RESULTS_PATH.read_text(encoding="utf-8")
+    summary, per_language = _parse_eval_results(markdown)
+    return {
+        "available": True,
+        "markdown": markdown,
+        "summary": summary,
+        "per_language": per_language,
     }
 
 

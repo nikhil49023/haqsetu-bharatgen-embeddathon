@@ -123,7 +123,8 @@
     .result-subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .cat-pill {
       font-size: 0.72rem; padding: 3px 8px; border-radius: 6px;
-      background: rgba(249, 115, 22, 0.16); color: #fdba74; white-space: nowrap;
+      background: rgba(249, 115, 22, 0.16); color: #fdba74;
+      white-space: normal; max-width: 100%; overflow-wrap: anywhere;
     }
     .scores { font-size: 0.76rem; color: var(--muted); margin: 6px 0; }
     .elig-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
@@ -143,7 +144,56 @@
     .error-banner {
       margin-top: 14px; padding: 12px; border-radius: 10px;
       background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca;
+      overflow-wrap: anywhere;
     }
+    .benchmark-card { margin-top: 18px; }
+    .bench-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .bench-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); color: var(--accent-2);
+    }
+    .bench-badge.fallback {
+      border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); color: #fcd34d;
+    }
+    .bench-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    @media (max-width: 860px) { .bench-grid { grid-template-columns: minmax(0, 1fr); } }
+    .bench-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere;
+    }
+    .bench-item.is-hybrid { border-color: rgba(249, 115, 22, 0.45); }
+    .bench-item-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .bench-method { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+    .bench-method code {
+      font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-left: 4px;
+    }
+    .bench-lat { font-size: 0.74rem; color: var(--muted); }
+    .bench-metric { margin-top: 7px; }
+    .bench-metric-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; gap: 8px;
+    }
+    .bench-metric-row b { color: var(--text); font-weight: 700; }
+    .bench-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); overflow: hidden;
+    }
+    .bench-fill {
+      height: 100%; border-radius: 999px; transition: width 0.35s ease;
+    }
+    .bench-fill.r1 { background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
+    .bench-fill.r5 { background: linear-gradient(90deg, #22c55e, #16a34a); }
+    .bench-fill.mrr { background: linear-gradient(90deg, #f97316, #fb923c); }
+    .bench-note { margin-top: 10px; font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
     @media (max-width: 560px) {
       .container { padding: 14px 12px 44px; }
       .brand h1 { font-size: 1.4rem; }
@@ -209,7 +259,7 @@
         <h2>Live 2D Cross-Lingual Meaning Map</h2>
         <svg id="vectorMap" class="map" viewBox="0 0 400 260"></svg>
         <p style="font-size:0.75rem;color:var(--muted);margin:6px 0 12px;">
-          Orange star = your query (in any script). Cyan dots = top matched schemes.
+          Orange dot = your query (in any script). Cyan dots = top matched schemes.
         </p>
 
         <h2>Model Call Audit Log</h2>
@@ -218,6 +268,18 @@
         </div>
       </aside>
     </div>
+
+    <section class="panel benchmark-card" id="benchmarkSection" aria-labelledby="benchmarkHeading">
+      <div class="panel-header">
+        <h2 id="benchmarkHeading">Quantitative Benchmark Summary</h2>
+        <div class="bench-meta" id="benchmarkMeta">
+          <span class="bench-badge">Loading /api/eval-results…</span>
+        </div>
+      </div>
+      <div id="benchmarkContainer">
+        <p style="color:var(--muted);font-size:0.86rem;margin:0;">Fetching retrieval metrics for <code>bm25</code>, <code>param2_256</code>, <code>param2_2048</code>, and <code>hybrid</code>…</p>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -227,6 +289,165 @@
     let selectedDisplayLang = 'en';
     let lastResults = [];
     let lastSlots = {};
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      if (typeof url !== 'string') return '#';
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+    }
+
+    const BENCHMARK_FALLBACK = {
+      query_count: 60,
+      language_count: 14,
+      methods: [
+        { mode: 'bm25', recall_at_1: 26.7, recall_at_5: 41.7, mrr_at_5: 0.324, mean_latency_ms: 0.7 },
+        { mode: 'param2_256', recall_at_1: 71.7, recall_at_5: 91.7, mrr_at_5: 0.801, mean_latency_ms: 1349.5 },
+        { mode: 'param2_2048', recall_at_1: 91.7, recall_at_5: 98.3, mrr_at_5: 0.950, mean_latency_ms: 2.3 },
+        { mode: 'hybrid', recall_at_1: 93.3, recall_at_5: 100.0, mrr_at_5: 0.964, mean_latency_ms: 1216.3 },
+      ]
+    };
+
+    const BENCHMARK_LABELS = {
+      bm25: 'BM25 Keyword Baseline',
+      param2_256: 'Param2 Matryoshka 256-d',
+      param2_2048: 'Param2 Full 2048-d',
+      hybrid: 'HaqSetu Hybrid Funnel',
+    };
+
+    function clampPct(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 0;
+      return Math.max(0, Math.min(100, n));
+    }
+
+    function normalizeBenchmarkRows(payload) {
+      const order = ['bm25', 'param2_256', 'param2_2048', 'hybrid'];
+      const rawList = Array.isArray(payload)
+        ? payload
+        : (payload && (payload.methods || payload.results || payload.overall || payload.summary || payload.benchmarks)) || payload;
+
+      const byMode = {};
+      if (Array.isArray(rawList)) {
+        rawList.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          const key = item.mode || item.method || item.name;
+          if (key) byMode[key] = item;
+        });
+      } else if (rawList && typeof rawList === 'object') {
+        order.forEach(k => {
+          if (rawList[k] && typeof rawList[k] === 'object') byMode[k] = rawList[k];
+        });
+      }
+
+      const rows = order
+        .filter(k => byMode[k])
+        .map(k => {
+          const r = byMode[k];
+          const r1 = r.recall_at_1 ?? r.recall1 ?? r.recall_1 ?? 0;
+          const r5 = r.recall_at_5 ?? r.recall5 ?? r.recall_5 ?? 0;
+          const mrr = r.mrr_at_5 ?? r.mrr5 ?? r.mrr ?? 0;
+          const lat = r.mean_latency_ms ?? r.latency_ms ?? null;
+          return {
+            mode: k,
+            recall_at_1: Number(r1),
+            recall_at_5: Number(r5),
+            mrr_at_5: Number(mrr),
+            mean_latency_ms: lat !== null && lat !== undefined ? Number(lat) : null,
+          };
+        });
+      return rows;
+    }
+
+    function renderBenchmarks(rows, meta) {
+      const metaEl = document.getElementById('benchmarkMeta');
+      const box = document.getElementById('benchmarkContainer');
+      const isFallback = Boolean(meta && meta.isFallback);
+      const badgeClass = isFallback ? 'bench-badge fallback' : 'bench-badge';
+      const badgeText = isFallback
+        ? 'Fallback Snapshot (evaluation/results.md)'
+        : 'Live from /api/eval-results';
+      const scopeBits = [];
+      if (meta && meta.queryCount) scopeBits.push(`${escapeHtml(meta.queryCount)} queries`);
+      if (meta && meta.languageCount) scopeBits.push(`${escapeHtml(meta.languageCount)} languages`);
+
+      metaEl.innerHTML = `
+        <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+        ${scopeBits.length ? `<span>${scopeBits.join(' • ')}</span>` : ''}
+      `;
+
+      if (!rows.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;margin:0;">No benchmark metrics available.</p>';
+        return;
+      }
+
+      const cards = rows.map(row => {
+        const r1 = clampPct(row.recall_at_1);
+        const r5 = clampPct(row.recall_at_5);
+        const mrrNum = Number.isFinite(row.mrr_at_5) ? Math.max(0, Math.min(1, row.mrr_at_5)) : 0;
+        const mrrPct = clampPct(mrrNum * 100);
+        const label = BENCHMARK_LABELS[row.mode] || row.mode;
+        const latText = Number.isFinite(row.mean_latency_ms)
+          ? `${escapeHtml(row.mean_latency_ms.toFixed(1))} ms avg`
+          : '';
+        return `
+          <div class="bench-item ${row.mode === 'hybrid' ? 'is-hybrid' : ''}">
+            <div class="bench-item-head">
+              <div class="bench-method">${escapeHtml(label)} <code>${escapeHtml(row.mode)}</code></div>
+              ${latText ? `<span class="bench-lat">${latText}</span>` : ''}
+            </div>
+            <div class="bench-metric">
+              <div class="bench-metric-row"><span>Recall@1</span><b>${escapeHtml(r1.toFixed(1))}%</b></div>
+              <div class="bench-track"><div class="bench-fill r1" style="width:${r1}%"></div></div>
+            </div>
+            <div class="bench-metric">
+              <div class="bench-metric-row"><span>Recall@5</span><b>${escapeHtml(r5.toFixed(1))}%</b></div>
+              <div class="bench-track"><div class="bench-fill r5" style="width:${r5}%"></div></div>
+            </div>
+            <div class="bench-metric">
+              <div class="bench-metric-row"><span>MRR@5</span><b>${escapeHtml(mrrNum.toFixed(3))}</b></div>
+              <div class="bench-track"><div class="bench-fill mrr" style="width:${mrrPct}%"></div></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const noteHtml = isFallback && meta && meta.reason
+        ? `<div class="bench-note">Server endpoint unavailable (${escapeHtml(meta.reason)}). Displaying recorded evaluation baseline.</div>`
+        : '';
+
+      box.innerHTML = `<div class="bench-grid">${cards}</div>${noteHtml}`;
+    }
+
+    async function loadBenchmarks() {
+      try {
+        const res = await fetch(`${API_BASE}/api/eval-results`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rows = normalizeBenchmarkRows(data);
+        if (!rows.length) throw new Error('Empty eval payload');
+        renderBenchmarks(rows, {
+          isFallback: false,
+          queryCount: data.query_count || data.total_queries || null,
+          languageCount: data.language_count || (Array.isArray(data.languages) ? data.languages.length : null),
+        });
+      } catch (e) {
+        renderBenchmarks(BENCHMARK_FALLBACK.methods, {
+          isFallback: true,
+          queryCount: BENCHMARK_FALLBACK.query_count,
+          languageCount: BENCHMARK_FALLBACK.language_count,
+          reason: e && e.message ? e.message : 'unavailable',
+        });
+      }
+    }
 
     async function loadHealth() {
       const pill = document.getElementById('compliancePill');
@@ -242,18 +463,18 @@
         pill.innerHTML = `
           <span style="display:inline-flex;align-items:center;gap:7px;">
             <span class="status-dot"></span>
-            <span class="status-model">Single AI: ${h.only_ai_model} (Zero LLM)</span>
+            <span class="status-model">Single AI: ${escapeHtml(h.only_ai_model)} (Zero LLM)</span>
           </span>
           <span class="status-sep">|</span>
-          <span>${h.corpus_count} Schemes</span>
+          <span>${escapeHtml(h.corpus_count)} Schemes</span>
           <span class="status-sep">|</span>
-          <span>${indexLabel}</span>
+          <span>${escapeHtml(indexLabel)}</span>
         `;
       } catch (e) {
         pill.className = 'status-pill mode-error';
         pill.innerHTML = `
           <span class="status-dot"></span>
-          <span>Backend Offline (${e.message})</span>
+          <span>Backend Offline (${escapeHtml(e && e.message ? e.message : 'Unavailable')})</span>
         `;
       }
     }
@@ -318,7 +539,7 @@
         renderMap(data.vector_map);
         renderAudit(data.audit);
       } catch (err) {
-        errBox.textContent = err.message;
+        errBox.innerHTML = escapeHtml(err && err.message ? err.message : 'Search failed');
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
@@ -335,43 +556,49 @@
         return;
       }
       const slotBits = [];
-      if (lastSlots.age) slotBits.push(`Age: ${lastSlots.age}`);
-      if (lastSlots.annual_income_inr) slotBits.push(`Income: ₹${lastSlots.annual_income_inr.toLocaleString('en-IN')}`);
-      if (lastSlots.land_acres) slotBits.push(`Land: ${lastSlots.land_acres} acres`);
-      if (lastSlots.state) slotBits.push(`State: ${lastSlots.state}`);
+      if (lastSlots.age) slotBits.push(`Age: ${escapeHtml(lastSlots.age)}`);
+      if (lastSlots.annual_income_inr) slotBits.push(`Income: ₹${escapeHtml(Number(lastSlots.annual_income_inr).toLocaleString('en-IN'))}`);
+      if (lastSlots.land_acres) slotBits.push(`Land: ${escapeHtml(lastSlots.land_acres)} acres`);
+      if (lastSlots.state) slotBits.push(`State: ${escapeHtml(lastSlots.state)}`);
 
       let html = slotBits.length
         ? `<div style="font-size:0.8rem;color:var(--accent-2);margin-bottom:10px;">Detected slots (regex, zero AI): ${slotBits.join(' • ')}</div>`
         : '';
 
+      const validStatuses = new Set(['matched', 'check_needed', 'ineligible']);
       lastResults.forEach(r => {
         const mTitles = r.multilingual_titles || {};
         const localizedTitle = selectedDisplayLang !== 'en' && mTitles[selectedDisplayLang]
           ? mTitles[selectedDisplayLang]
           : r.title;
         const subtitleHtml = selectedDisplayLang !== 'en' && mTitles[selectedDisplayLang]
-          ? `<div class="result-subtitle">${r.title}</div>`
+          ? `<div class="result-subtitle">${escapeHtml(r.title)}</div>`
           : '';
-        const checks = r.eligibility_checks.map(c =>
-          `<span class="elig-pill ${c.status}" title="${c.detail}">${c.criterion} (${c.status.replace('_', ' ')})</span>`
-        ).join('');
+        const checks = (r.eligibility_checks || []).map(c => {
+          const statusClass = validStatuses.has(c.status) ? c.status : 'check_needed';
+          const statusText = String(c.status || '').replace(/_/g, ' ');
+          return `<span class="elig-pill ${statusClass}" title="${escapeHtml(c.detail)}">${escapeHtml(c.criterion)} (${escapeHtml(statusText)})</span>`;
+        }).join('');
+        const docsText = (r.documents_required || []).map(d => escapeHtml(d)).join(', ');
+        const portalHref = escapeHtml(safeUrl(r.official_url));
+        const scores = r.scores || {};
         html += `
           <div class="result-card">
             <div class="result-head">
               <div style="flex:1 1 200px;min-width:0;">
-                <h3 class="result-title">${localizedTitle}</h3>
+                <h3 class="result-title">${escapeHtml(localizedTitle)}</h3>
                 ${subtitleHtml}
               </div>
-              <span class="cat-pill">${r.category}</span>
+              <span class="cat-pill">${escapeHtml(r.category)}</span>
             </div>
-            <div class="scores">Score: <b>${r.scores.final}</b> | Param2 Semantic: ${r.scores.param2_semantic} | BM25: ${r.scores.bm25_lexical}</div>
-            <p style="margin:6px 0;font-size:0.9rem;">${r.summary}</p>
-            <div style="font-size:0.84rem;color:#cbd5e1;"><b>Benefits:</b> ${r.benefits}</div>
+            <div class="scores">Score: <b>${escapeHtml(scores.final)}</b> | Param2 Semantic: ${escapeHtml(scores.param2_semantic)} | BM25: ${escapeHtml(scores.bm25_lexical)}</div>
+            <p style="margin:6px 0;font-size:0.9rem;">${escapeHtml(r.summary)}</p>
+            <div style="font-size:0.84rem;color:#cbd5e1;"><b>Benefits:</b> ${escapeHtml(r.benefits)}</div>
             <div class="elig-list">${checks}</div>
-            <div class="docs"><b>Required Docs:</b> ${r.documents_required.join(', ')}</div>
+            <div class="docs"><b>Required Docs:</b> ${docsText}</div>
             <div class="links">
-              <a href="${r.official_url}" target="_blank" rel="noopener">Official Portal ↗</a>
-              <span style="color:var(--muted);">Helpline: <b style="color:var(--text);">${r.helpline}</b></span>
+              <a href="${portalHref}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
+              <span style="color:var(--muted);">Helpline: <b style="color:var(--text);">${escapeHtml(r.helpline)}</b></span>
             </div>
           </div>`;
       });
@@ -393,11 +620,14 @@
       vmap.corpus_points.forEach(p => {
         const fill = p.is_top_match ? '#38bdf8' : '#475569';
         const r = p.is_top_match ? 5.5 : 3.5;
-        out += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="${r}" fill="${fill}"><title>${p.title}</title></circle>`;
+        const cx = Number(sx(p.x)).toFixed(2);
+        const cy = Number(sy(p.y)).toFixed(2);
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"><title>${escapeHtml(p.title)}</title></circle>`;
       });
       if (vmap.query_point) {
-        const qx = sx(vmap.query_point.x), qy = sy(vmap.query_point.y);
-        out += `<circle cx="${qx}" cy="${qy}" r="7" fill="#f97316" stroke="#fff" stroke-width="1.5"><title>Query: ${vmap.query_point.label}</title></circle>`;
+        const qx = Number(sx(vmap.query_point.x)).toFixed(2);
+        const qy = Number(sy(vmap.query_point.y)).toFixed(2);
+        out += `<circle cx="${qx}" cy="${qy}" r="7" fill="#f97316" stroke="#fff" stroke-width="1.5"><title>Query: ${escapeHtml(vmap.query_point.label)}</title></circle>`;
       }
       svg.innerHTML = out;
     }
@@ -407,16 +637,17 @@
       const box = document.getElementById('auditBox');
       const rows = (audit.recent_calls || []).slice().reverse().slice(0, 6).map(c =>
         `<div style="margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px;">
-          <b>${c.role}</b> | dim=${c.dimensions} | ${c.latency_ms} ms | ${c.status}<br/>
-          <span style="color:#64748b;">instr: ${c.instruction ? c.instruction.slice(0, 52) + '…' : 'None (document)'}</span>
+          <b>${escapeHtml(c.role)}</b> | dim=${escapeHtml(c.dimensions)} | ${escapeHtml(c.latency_ms)} ms | ${escapeHtml(c.status)}<br/>
+          <span style="color:#64748b;">instr: ${c.instruction ? escapeHtml(c.instruction.slice(0, 52)) + '…' : 'None (document)'}</span>
         </div>`
       ).join('');
-      box.innerHTML = `<div><b>Model:</b> ${audit.only_ai_model} | <b>Total calls:</b> ${audit.total_api_calls}</div><hr style="border-color:rgba(255,255,255,0.08)"/>${rows}`;
+      box.innerHTML = `<div><b>Model:</b> ${escapeHtml(audit.only_ai_model)} | <b>Total calls:</b> ${escapeHtml(audit.total_api_calls)}</div><hr style="border-color:rgba(255,255,255,0.08)"/>${rows}`;
     }
 
     loadHealth();
     initLangSelector();
     loadPresets();
+    loadBenchmarks();
   </script>
 </body>
 </html>

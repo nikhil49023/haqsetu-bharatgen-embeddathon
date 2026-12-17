@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +41,41 @@ def _tokenize_lexical(text: str) -> list[str]:
     return re.findall(r"[\w\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F]+", text.lower())
 
 
+_OCCUPATION_CATEGORY_HINTS = {
+    "farmer": ("agriculture", "farmer", "kisan", "crop"),
+    "student": ("education", "student", "scholarship"),
+    "worker": ("pension", "worker", "labour"),
+    "entrepreneur": ("business", "msme", "mudra", "vendor"),
+    "woman": ("women", "girl", "maternity", "mahila"),
+    "senior": ("pension", "senior"),
+}
+
+
+def _eligibility_adjustment(slots: Any, rec: dict[str, Any]) -> float:
+    """Deterministic score adjustment from slot-vs-rule & category checks (zero AI)."""
+    rules = rec.get("eligibility_rules", {})
+    checks = evaluate_eligibility(slots, rules)
+    adj = 0.0
+    for chk in checks:
+        if chk["status"] == "ineligible":
+            adj -= 0.08
+        elif chk["status"] == "matched" and chk["detail"] != "No restrictive numeric thresholds":
+            # Income thresholds match broadly; give stronger weight to age/land/state matches
+            adj += 0.02 if "income" in chk["criterion"].lower() else 0.05
+
+    if slots.occupations:
+        hay = f"{rec.get('category', '')} {' '.join(rec.get('tags', []))}".lower()
+        for occ in slots.occupations:
+            hints = _OCCUPATION_CATEGORY_HINTS.get(occ, ())
+            if any(h in hay for h in hints):
+                adj += 0.06
+                break
+        if "women & child" in rec.get("category", "").lower() and "woman" not in slots.occupations:
+            adj -= 0.05
+
+    return adj
+
+
 def reciprocal_rank_fusion(
     rankings: list[tuple[list[int], float]],
     k: int = 60,
@@ -65,16 +101,25 @@ class HaqSetuRetriever:
         with corpus_path.open("r", encoding="utf-8") as f:
             self.records: list[dict[str, Any]] = json.load(f)
 
-        if not embeddings_path.exists():
-            raise FileNotFoundError(
-                f"Pre-computed embeddings not found at {embeddings_path}. "
-                "Run `python -m src.backend.indexer` first."
-            )
-
-        npz = np.load(embeddings_path)
-        self.emb_summary_2048: np.ndarray = npz["summary"].astype(np.float32)
-        self.emb_elig_2048: np.ndarray = npz["eligibility"].astype(np.float32)
-        self.emb_docs_2048: np.ndarray = npz["documents"].astype(np.float32)
+        if embeddings_path.exists():
+            npz = np.load(embeddings_path)
+            self.emb_summary_2048 = npz["summary"].astype(np.float32)
+            self.emb_elig_2048 = npz["eligibility"].astype(np.float32)
+            self.emb_docs_2048 = npz["documents"].astype(np.float32)
+        else:
+            split_files = {
+                "summary": embeddings_path.parent / "emb_summary.npz",
+                "eligibility": embeddings_path.parent / "emb_eligibility.npz",
+                "documents": embeddings_path.parent / "emb_documents.npz",
+            }
+            if not all(p.exists() for p in split_files.values()):
+                raise FileNotFoundError(
+                    f"Pre-computed embeddings not found at {embeddings_path} or split emb_*.npz. "
+                    "Run `python -m src.backend.indexer` first."
+                )
+            self.emb_summary_2048 = np.load(split_files["summary"])["arr"].astype(np.float32)
+            self.emb_elig_2048 = np.load(split_files["eligibility"])["arr"].astype(np.float32)
+            self.emb_docs_2048 = np.load(split_files["documents"])["arr"].astype(np.float32)
 
         # Pre-sliced Matryoshka 256-d index for fast Stage 1 coarse scan
         self.emb_summary_256: np.ndarray = slice_matryoshka(self.emb_summary_2048, 256)
@@ -122,13 +167,32 @@ class HaqSetuRetriever:
 
         # Embed query with Param 2 Embedding
         if mode == "hybrid":
-            # Multi-instruction steering in 1 batched API call (3 instructions, 1 model)
-            q_vecs = np.vstack([
-                self.client.embed_texts([query], instruction=INSTRUCTION_INTENT, dimensions=2048, role="query"),
-                self.client.embed_texts([query], instruction=INSTRUCTION_ELIGIBILITY, dimensions=2048, role="query"),
-                self.client.embed_texts([query], instruction=INSTRUCTION_ACTION, dimensions=2048, role="query"),
-            ])
-            q_intent_2048, q_elig_2048, q_action_2048 = q_vecs[0], q_vecs[1], q_vecs[2]
+            # 3 concurrent instruction-steered API calls (3 instructions, 1 model)
+            with ThreadPoolExecutor(max_workers=3) as executor:
+                f_intent = executor.submit(
+                    self.client.embed_texts,
+                    [query],
+                    instruction=INSTRUCTION_INTENT,
+                    dimensions=2048,
+                    role="query",
+                )
+                f_elig = executor.submit(
+                    self.client.embed_texts,
+                    [query],
+                    instruction=INSTRUCTION_ELIGIBILITY,
+                    dimensions=2048,
+                    role="query",
+                )
+                f_action = executor.submit(
+                    self.client.embed_texts,
+                    [query],
+                    instruction=INSTRUCTION_ACTION,
+                    dimensions=2048,
+                    role="query",
+                )
+                q_intent_2048 = f_intent.result()[0]
+                q_elig_2048 = f_elig.result()[0]
+                q_action_2048 = f_action.result()[0]
         else:
             q_intent_2048 = self.client.embed_texts(
                 [query], instruction=INSTRUCTION_INTENT, dimensions=2048, role="query"
@@ -184,11 +248,12 @@ class HaqSetuRetriever:
         dense_order = [candidate_pool[i] for i in np.argsort(-multi_facet_scores)]
         rrf_scores = reciprocal_rank_fusion([(dense_order, 1.0), (bm25_ranked, 0.35)], k=60)
 
-        # Combine RRF rank signal with normalized semantic confidence
+        # Combine RRF rank signal, semantic confidence, and deterministic eligibility alignment
         score_map: dict[int, tuple[float, float]] = {}
         for local_i, doc_idx in enumerate(candidate_pool):
             sem_score = float(multi_facet_scores[local_i])
-            combined = rrf_scores.get(doc_idx, 0.0) * 20.0 + sem_score
+            elig_adj = _eligibility_adjustment(slots, self.records[doc_idx])
+            combined = rrf_scores.get(doc_idx, 0.0) * 20.0 + sem_score + elig_adj
             score_map[doc_idx] = (combined, sem_score)
 
         ranked_final = sorted(candidate_pool, key=lambda idx: -score_map[idx][0])[:top_k]

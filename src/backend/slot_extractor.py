@@ -26,6 +26,7 @@ INDIAN_STATES = {
     "kerala": "Kerala",
     "madhya pradesh": "Madhya Pradesh",
     "maharashtra": "Maharashtra",
+    "महाराष्ट्र": "Maharashtra",
     "manipur": "Manipur",
     "meghalaya": "Meghalaya",
     "mizoram": "Mizoram",
@@ -68,9 +69,10 @@ def extract_slots(query: str) -> ExtractedSlots:
     q_lower = query.lower()
     slots = ExtractedSlots()
 
-    # Age: e.g. "age 62", "62 years old", "62 saal", "उम्र 62"
+    # Age: e.g. "age 62", "62 years old", "62 saal", "उम्र 62", "5 साल की"
+    # Exclude payout/duration phrases like "after 60 years" / "६० वर्षांनंतर" / "60 saal baad"
     age_match = re.search(
-        r"(?:age\s*[:=]?\s*(\d{1,3})|(\d{1,3})\s*(?:years?\s*old|yrs?|saal|साल|वर्ष))",
+        r"(?:age\s*[:=]?\s*(\d{1,3})|(\d{1,3})\s*(?:years?\s*old|yrs?|saal|साल|वर्ष)(?![\w\u0900-\u097F]*(?:नंतर|बाद|baad|after))(?:\s|$|[,.]))",
         q_lower,
     )
     if age_match:
@@ -99,9 +101,13 @@ def extract_slots(query: str) -> ExtractedSlots:
         if hect_match:
             slots.land_acres = round(float(hect_match.group(1)) * 2.47105, 2)
 
-    # State mention
+    # State mention (supports ASCII word boundary and non-ASCII Devanagari/Indic prefixes)
     for key, canonical in INDIAN_STATES.items():
-        if re.search(rf"\b{re.escape(key)}\b", q_lower):
+        if key.isascii():
+            if re.search(rf"\b{re.escape(key)}\b", q_lower):
+                slots.state = canonical
+                break
+        elif key in query:
             slots.state = canonical
             break
 
@@ -163,7 +169,10 @@ def evaluate_eligibility(slots: ExtractedSlots, rules: dict) -> list[dict[str, s
                 "detail": f"Detected land: {slots.land_acres} acres",
             })
 
-    scheme_state = rules.get("state", "All India")
+    raw_state = str(rules.get("state", "All India")).strip()
+    if raw_state.startswith("[") and raw_state.endswith("]"):
+        raw_state = ", ".join(s.strip(" '\"") for s in raw_state[1:-1].split(",") if s.strip(" '\""))
+    scheme_state = raw_state or "All India"
     if scheme_state != "All India":
         if slots.state is None:
             checks.append({
@@ -172,7 +181,7 @@ def evaluate_eligibility(slots: ExtractedSlots, rules: dict) -> list[dict[str, s
                 "detail": f"Scheme specific to {scheme_state}",
             })
         else:
-            ok = slots.state.lower() == scheme_state.lower()
+            ok = slots.state.lower() in scheme_state.lower()
             checks.append({
                 "criterion": f"Resident of {scheme_state}",
                 "status": "matched" if ok else "ineligible",

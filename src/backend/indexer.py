@@ -54,13 +54,10 @@ def build_index(batch_size: int = 32) -> None:
     emb_elig = _embed_batched(eligibilities)
     emb_docs = _embed_batched(documents)
 
-    np.savez_compressed(
-        EMBEDDINGS_PATH,
-        summary=emb_summary,
-        eligibility=emb_elig,
-        documents=emb_docs,
-    )
-    print(f"Saved pre-computed embeddings to {EMBEDDINGS_PATH} (shape={emb_summary.shape})")
+    np.savez_compressed(DATA_DIR / "emb_summary.npz", arr=emb_summary.astype(np.float16))
+    np.savez_compressed(DATA_DIR / "emb_eligibility.npz", arr=emb_elig.astype(np.float16))
+    np.savez_compressed(DATA_DIR / "emb_documents.npz", arr=emb_docs.astype(np.float16))
+    print(f"Saved split float16 embeddings to {DATA_DIR}/emb_*.npz (shape={emb_summary.shape})")
 
 
 if __name__ == "__main__":
