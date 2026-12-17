@@ -1,0 +1,4630 @@
+{
+  "corpus_size": 314,
+  "query_count": 60,
+  "languages": [
+    "Bengali",
+    "Bodo",
+    "English",
+    "Gujarati",
+    "Hindi",
+    "Hinglish",
+    "Kannada",
+    "Malayalam",
+    "Marathi",
+    "Odia",
+    "Punjabi",
+    "Santali",
+    "Tamil",
+    "Telugu"
+  ],
+  "summary": [
+    {
+      "mode": "bm25",
+      "recall_at_1": 26.7,
+      "recall_at_5": 41.7,
+      "mrr_at_5": 0.324,
+      "mean_latency_ms": 0.7,
+      "per_lang_mrr": {
+        "Hindi": 0.222,
+        "Hinglish": 0.792,
+        "Tamil": 0.125,
+        "Telugu": 0.067,
+        "Bengali": 0.0,
+        "Marathi": 0.0,
+        "Santali": 0.417,
+        "Bodo": 0.333,
+        "English": 1.0,
+        "Gujarati": 0.083,
+        "Kannada": 0.125,
+        "Malayalam": 0.25,
+        "Odia": 0.25,
+        "Punjabi": 0.333
+      },
+      "per_lang_r5": {
+        "Hindi": 33.3,
+        "Hinglish": 87.5,
+        "Tamil": 25.0,
+        "Telugu": 33.3,
+        "Bengali": 0.0,
+        "Marathi": 0.0,
+        "Santali": 66.7,
+        "Bodo": 33.3,
+        "English": 100.0,
+        "Gujarati": 25.0,
+        "Kannada": 25.0,
+        "Malayalam": 25.0,
+        "Odia": 25.0,
+        "Punjabi": 50.0
+      },
+      "per_lang_count": {
+        "Hindi": 9,
+        "Hinglish": 8,
+        "Tamil": 4,
+        "Telugu": 3,
+        "Bengali": 3,
+        "Marathi": 3,
+        "Santali": 3,
+        "Bodo": 3,
+        "English": 4,
+        "Gujarati": 4,
+        "Kannada": 4,
+        "Malayalam": 4,
+        "Odia": 4,
+        "Punjabi": 4
+      },
+      "per_cat_mrr": {
+        "Agriculture & Farmers": 0.741,
+        "Housing & Welfare": 0.143,
+        "Health & Insurance": 0.562,
+        "Citizen Legal Rights": 0.289,
+        "Business, Jobs & MSME": 0.2,
+        "Women & Child Welfare": 0.125,
+        "Education & Students": 0.2,
+        "Pension & Workers": 0.333
+      },
+      "per_cat_r1": {
+        "Agriculture & Farmers": 55.6,
+        "Housing & Welfare": 14.3,
+        "Health & Insurance": 25.0,
+        "Citizen Legal Rights": 26.7,
+        "Business, Jobs & MSME": 16.7,
+        "Women & Child Welfare": 12.5,
+        "Education & Students": 20.0,
+        "Pension & Workers": 33.3
+      },
+      "per_cat_r5": {
+        "Agriculture & Farmers": 100.0,
+        "Housing & Welfare": 14.3,
+        "Health & Insurance": 100.0,
+        "Citizen Legal Rights": 33.3,
+        "Business, Jobs & MSME": 33.3,
+        "Women & Child Welfare": 12.5,
+        "Education & Students": 20.0,
+        "Pension & Workers": 33.3
+      },
+      "per_cat_count": {
+        "Agriculture & Farmers": 9,
+        "Housing & Welfare": 7,
+        "Health & Insurance": 4,
+        "Citizen Legal Rights": 15,
+        "Business, Jobs & MSME": 6,
+        "Women & Child Welfare": 8,
+        "Education & Students": 5,
+        "Pension & Workers": 6
+      }
+    },
+    {
+      "mode": "param2_256",
+      "recall_at_1": 71.7,
+      "recall_at_5": 91.7,
+      "mrr_at_5": 0.801,
+      "mean_latency_ms": 1349.5,
+      "per_lang_mrr": {
+        "Hindi": 0.852,
+        "Hinglish": 0.875,
+        "Tamil": 0.875,
+        "Telugu": 0.667,
+        "Bengali": 0.833,
+        "Marathi": 1.0,
+        "Santali": 0.5,
+        "Bodo": 0.778,
+        "English": 0.833,
+        "Gujarati": 1.0,
+        "Kannada": 0.875,
+        "Malayalam": 0.675,
+        "Odia": 0.625,
+        "Punjabi": 0.625
+      },
+      "per_lang_r5": {
+        "Hindi": 100.0,
+        "Hinglish": 87.5,
+        "Tamil": 100.0,
+        "Telugu": 66.7,
+        "Bengali": 100.0,
+        "Marathi": 100.0,
+        "Santali": 66.7,
+        "Bodo": 100.0,
+        "English": 100.0,
+        "Gujarati": 100.0,
+        "Kannada": 100.0,
+        "Malayalam": 100.0,
+        "Odia": 75.0,
+        "Punjabi": 75.0
+      },
+      "per_lang_count": {
+        "Hindi": 9,
+        "Hinglish": 8,
+        "Tamil": 4,
+        "Telugu": 3,
+        "Bengali": 3,
+        "Marathi": 3,
+        "Santali": 3,
+        "Bodo": 3,
+        "English": 4,
+        "Gujarati": 4,
+        "Kannada": 4,
+        "Malayalam": 4,
+        "Odia": 4,
+        "Punjabi": 4
+      },
+      "per_cat_mrr": {
+        "Agriculture & Farmers": 0.815,
+        "Housing & Welfare": 1.0,
+        "Health & Insurance": 0.625,
+        "Citizen Legal Rights": 0.933,
+        "Business, Jobs & MSME": 0.472,
+        "Women & Child Welfare": 0.608,
+        "Education & Students": 0.7,
+        "Pension & Workers": 1.0
+      },
+      "per_cat_r1": {
+        "Agriculture & Farmers": 77.8,
+        "Housing & Welfare": 100.0,
+        "Health & Insurance": 25.0,
+        "Citizen Legal Rights": 86.7,
+        "Business, Jobs & MSME": 33.3,
+        "Women & Child Welfare": 50.0,
+        "Education & Students": 60.0,
+        "Pension & Workers": 100.0
+      },
+      "per_cat_r5": {
+        "Agriculture & Farmers": 88.9,
+        "Housing & Welfare": 100.0,
+        "Health & Insurance": 100.0,
+        "Citizen Legal Rights": 100.0,
+        "Business, Jobs & MSME": 66.7,
+        "Women & Child Welfare": 87.5,
+        "Education & Students": 80.0,
+        "Pension & Workers": 100.0
+      },
+      "per_cat_count": {
+        "Agriculture & Farmers": 9,
+        "Housing & Welfare": 7,
+        "Health & Insurance": 4,
+        "Citizen Legal Rights": 15,
+        "Business, Jobs & MSME": 6,
+        "Women & Child Welfare": 8,
+        "Education & Students": 5,
+        "Pension & Workers": 6
+      }
+    },
+    {
+      "mode": "param2_2048",
+      "recall_at_1": 91.7,
+      "recall_at_5": 98.3,
+      "mrr_at_5": 0.95,
+      "mean_latency_ms": 2.3,
+      "per_lang_mrr": {
+        "Hindi": 0.944,
+        "Hinglish": 0.938,
+        "Tamil": 1.0,
+        "Telugu": 0.833,
+        "Bengali": 1.0,
+        "Marathi": 1.0,
+        "Santali": 1.0,
+        "Bodo": 1.0,
+        "English": 0.875,
+        "Gujarati": 1.0,
+        "Kannada": 1.0,
+        "Malayalam": 1.0,
+        "Odia": 1.0,
+        "Punjabi": 0.75
+      },
+      "per_lang_r5": {
+        "Hindi": 100.0,
+        "Hinglish": 100.0,
+        "Tamil": 100.0,
+        "Telugu": 100.0,
+        "Bengali": 100.0,
+        "Marathi": 100.0,
+        "Santali": 100.0,
+        "Bodo": 100.0,
+        "English": 100.0,
+        "Gujarati": 100.0,
+        "Kannada": 100.0,
+        "Malayalam": 100.0,
+        "Odia": 100.0,
+        "Punjabi": 75.0
+      },
+      "per_lang_count": {
+        "Hindi": 9,
+        "Hinglish": 8,
+        "Tamil": 4,
+        "Telugu": 3,
+        "Bengali": 3,
+        "Marathi": 3,
+        "Santali": 3,
+        "Bodo": 3,
+        "English": 4,
+        "Gujarati": 4,
+        "Kannada": 4,
+        "Malayalam": 4,
+        "Odia": 4,
+        "Punjabi": 4
+      },
+      "per_cat_mrr": {
+        "Agriculture & Farmers": 0.944,
+        "Housing & Welfare": 1.0,
+        "Health & Insurance": 1.0,
+        "Citizen Legal Rights": 1.0,
+        "Business, Jobs & MSME": 0.75,
+        "Women & Child Welfare": 1.0,
+        "Education & Students": 0.8,
+        "Pension & Workers": 1.0
+      },
+      "per_cat_r1": {
+        "Agriculture & Farmers": 88.9,
+        "Housing & Welfare": 100.0,
+        "Health & Insurance": 100.0,
+        "Citizen Legal Rights": 100.0,
+        "Business, Jobs & MSME": 50.0,
+        "Women & Child Welfare": 100.0,
+        "Education & Students": 80.0,
+        "Pension & Workers": 100.0
+      },
+      "per_cat_r5": {
+        "Agriculture & Farmers": 100.0,
+        "Housing & Welfare": 100.0,
+        "Health & Insurance": 100.0,
+        "Citizen Legal Rights": 100.0,
+        "Business, Jobs & MSME": 100.0,
+        "Women & Child Welfare": 100.0,
+        "Education & Students": 80.0,
+        "Pension & Workers": 100.0
+      },
+      "per_cat_count": {
+        "Agriculture & Farmers": 9,
+        "Housing & Welfare": 7,
+        "Health & Insurance": 4,
+        "Citizen Legal Rights": 15,
+        "Business, Jobs & MSME": 6,
+        "Women & Child Welfare": 8,
+        "Education & Students": 5,
+        "Pension & Workers": 6
+      }
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_1": 93.3,
+      "recall_at_5": 100.0,
+      "mrr_at_5": 0.964,
+      "mean_latency_ms": 1216.3,
+      "per_lang_mrr": {
+        "Hindi": 1.0,
+        "Hinglish": 0.938,
+        "Tamil": 0.875,
+        "Telugu": 1.0,
+        "Bengali": 1.0,
+        "Marathi": 1.0,
+        "Santali": 1.0,
+        "Bodo": 1.0,
+        "English": 1.0,
+        "Gujarati": 1.0,
+        "Kannada": 1.0,
+        "Malayalam": 0.833,
+        "Odia": 1.0,
+        "Punjabi": 0.875
+      },
+      "per_lang_r5": {
+        "Hindi": 100.0,
+        "Hinglish": 100.0,
+        "Tamil": 100.0,
+        "Telugu": 100.0,
+        "Bengali": 100.0,
+        "Marathi": 100.0,
+        "Santali": 100.0,
+        "Bodo": 100.0,
+        "English": 100.0,
+        "Gujarati": 100.0,
+        "Kannada": 100.0,
+        "Malayalam": 100.0,
+        "Odia": 100.0,
+        "Punjabi": 100.0
+      },
+      "per_lang_count": {
+        "Hindi": 9,
+        "Hinglish": 8,
+        "Tamil": 4,
+        "Telugu": 3,
+        "Bengali": 3,
+        "Marathi": 3,
+        "Santali": 3,
+        "Bodo": 3,
+        "English": 4,
+        "Gujarati": 4,
+        "Kannada": 4,
+        "Malayalam": 4,
+        "Odia": 4,
+        "Punjabi": 4
+      },
+      "per_cat_mrr": {
+        "Agriculture & Farmers": 1.0,
+        "Housing & Welfare": 1.0,
+        "Health & Insurance": 1.0,
+        "Citizen Legal Rights": 1.0,
+        "Business, Jobs & MSME": 0.917,
+        "Women & Child Welfare": 1.0,
+        "Education & Students": 0.8,
+        "Pension & Workers": 0.889
+      },
+      "per_cat_r1": {
+        "Agriculture & Farmers": 100.0,
+        "Housing & Welfare": 100.0,
+        "Health & Insurance": 100.0,
+        "Citizen Legal Rights": 100.0,
+        "Business, Jobs & MSME": 83.3,
+        "Women & Child Welfare": 100.0,
+        "Education & Students": 60.0,
+        "Pension & Workers": 83.3
+      },
+      "per_cat_r5": {
+        "Agriculture & Farmers": 100.0,
+        "Housing & Welfare": 100.0,
+        "Health & Insurance": 100.0,
+        "Citizen Legal Rights": 100.0,
+        "Business, Jobs & MSME": 100.0,
+        "Women & Child Welfare": 100.0,
+        "Education & Students": 100.0,
+        "Pension & Workers": 100.0
+      },
+      "per_cat_count": {
+        "Agriculture & Farmers": 9,
+        "Housing & Welfare": 7,
+        "Health & Insurance": 4,
+        "Citizen Legal Rights": 15,
+        "Business, Jobs & MSME": 6,
+        "Women & Child Welfare": 8,
+        "Education & Students": 5,
+        "Pension & Workers": 6
+      }
+    }
+  ],
+  "per_query_comparison": [
+    {
+      "id": "q01",
+      "lang": "Hindi",
+      "category": "Agriculture & Farmers",
+      "query": "मेरे पास 2 एकड़ खेती की जमीन है, सरकार से सालाना 6000 रुपये वाली योजना कैसे मिलेगी?",
+      "expected_ids": [
+        "PM-KISAN"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "POSHAN-2",
+        "PMJJBY"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.1413,
+            "param2_semantic": 0.6986,
+            "bm25_lexical": 8.6682
+          }
+        },
+        {
+          "id": "MYSCHEME-AGR2FMSFOTSCST",
+          "title": "AGR 2 (Farm Mechanization) Scheme Of Farmers Other Than SC/ST",
+          "scores": {
+            "final": 1.048,
+            "param2_semantic": 0.6462,
+            "bm25_lexical": 2.4516
+          }
+        },
+        {
+          "id": "MYSCHEME-AGRASP",
+          "title": "AGR-61 Agro Service Providers for the Purpose of Making Farming More Profitable With the Help of Farm Mechanization",
+          "scores": {
+            "final": 1.0001,
+            "param2_semantic": 0.6776,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AASS",
+          "title": "Agriculture Academic Studies Scheme",
+          "scores": {
+            "final": 0.9973,
+            "param2_semantic": 0.6241,
+            "bm25_lexical": 2.3026
+          }
+        },
+        {
+          "id": "MYSCHEME-AKCKVY",
+          "title": "Aaloo Ke Kufri Chipsona-1 Prabhed Ke Kshetra Vistaar Yojana",
+          "scores": {
+            "final": 0.982,
+            "param2_semantic": 0.6203,
+            "bm25_lexical": 2.2037
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": 2.0,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q02",
+      "lang": "Hindi",
+      "category": "Agriculture & Farmers",
+      "query": "बेमौसम बारिश से मेरी धान की फसल बर्बाद हो गई, मुआवजा या बीमा कहाँ से मिलेगा?",
+      "expected_ids": [
+        "PMFBY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 2,
+      "hybrid_top5": [
+        {
+          "id": "PMFBY",
+          "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+          "scores": {
+            "final": 1.1127,
+            "param2_semantic": 0.6719,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.0679,
+            "param2_semantic": 0.6406,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.0177,
+            "param2_semantic": 0.6293,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AIGUK",
+          "title": "Agricultural Investment Grant (in Case of Crop Damage of 33% or More)",
+          "scores": {
+            "final": 0.983,
+            "param2_semantic": 0.6604,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-KUKSY",
+          "title": "Krishak Utpadak Kshati Sahayata Yojana",
+          "scores": {
+            "final": 0.9687,
+            "param2_semantic": 0.6512,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q03",
+      "lang": "Hindi",
+      "category": "Housing & Welfare",
+      "query": "गांव में पक्का घर बनाने के लिए सरकारी सहायता चाहिए",
+      "expected_ids": [
+        "PM-AWAS-G"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 1.1384,
+            "param2_semantic": 0.7091,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.0031,
+            "param2_semantic": 0.6105,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-U",
+          "title": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+          "scores": {
+            "final": 1.001,
+            "param2_semantic": 0.6785,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAY",
+          "title": "Abua Awas Yojana",
+          "scores": {
+            "final": 0.9874,
+            "param2_semantic": 0.6699,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 0.9795,
+            "param2_semantic": 0.6124,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q04",
+      "lang": "Hindi",
+      "category": "Health & Insurance",
+      "query": "अस्पताल में भर्ती होने पर 5 लाख तक का मुफ्त इलाज किस कार्ड से होता है?",
+      "expected_ids": [
+        "AB-PMJAY"
+      ],
+      "bm25_top3_ids": [
+        "MYSCHEME-FARMER-INSURANCE",
+        "AB-PMJAY",
+        "MYSCHEME-EI-MESIFAI"
+      ],
+      "bm25_hit_rank": 2,
+      "hybrid_top5": [
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.1603,
+            "param2_semantic": 0.7195,
+            "bm25_lexical": 3.2329
+          }
+        },
+        {
+          "id": "MYSCHEME-MCACISM-GIAPSCA",
+          "title": "“Medical Camps (Allopathy and Indian systems of Medicine)\" under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
+          "scores": {
+            "final": 1.0332,
+            "param2_semantic": 0.626,
+            "bm25_lexical": 2.0401
+          }
+        },
+        {
+          "id": "MYSCHEME-FARMER-INSURANCE",
+          "title": "₹ 5 Lakh Insurance Cover To Farmers",
+          "scores": {
+            "final": 1.0099,
+            "param2_semantic": 0.5966,
+            "bm25_lexical": 3.4732
+          }
+        },
+        {
+          "id": "PM-JAN-AUSHADHI",
+          "title": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+          "scores": {
+            "final": 0.9954,
+            "param2_semantic": 0.6728,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ABHA-DIGITAL-HEALTH",
+          "title": "Ayushman Bharat Digital Mission (ABHA Health ID)",
+          "scores": {
+            "final": 0.938,
+            "param2_semantic": 0.6255,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": 500000,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q05",
+      "lang": "Hinglish",
+      "category": "Citizen Legal Rights",
+      "query": "online UPI scam ho gaya 20000 rupay chori ho gaye bank account se, turant freeze kaise karwaye?",
+      "expected_ids": [
+        "CYBER-1930"
+      ],
+      "bm25_top3_ids": [
+        "CYBER-1930",
+        "PMJDY",
+        "RBI-OMBUDSMAN"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "CYBER-1930",
+          "title": "National Cyber Crime Reporting Portal & Helpline 1930 (UPI / Financial Fraud)",
+          "scores": {
+            "final": 1.204,
+            "param2_semantic": 0.7614,
+            "bm25_lexical": 35.9343
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 1.0625,
+            "param2_semantic": 0.6288,
+            "bm25_lexical": 12.9522
+          }
+        },
+        {
+          "id": "PMJDY",
+          "title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+          "scores": {
+            "final": 0.9922,
+            "param2_semantic": 0.5618,
+            "bm25_lexical": 18.9965
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 0.9601,
+            "param2_semantic": 0.5591,
+            "bm25_lexical": 4.2138
+          }
+        },
+        {
+          "id": "BNS-ZERO-FIR",
+          "title": "Right to Zero FIR & e-FIR under BNSS Section 173",
+          "scores": {
+            "final": 0.9484,
+            "param2_semantic": 0.5533,
+            "bm25_lexical": 4.1936
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q06",
+      "lang": "Hinglish",
+      "category": "Citizen Legal Rights",
+      "query": "company ne 3 mahine se salary nahi di aur job se nikal diya, complaint kaha kare?",
+      "expected_ids": [
+        "SAMADHAAN-LABOUR"
+      ],
+      "bm25_top3_ids": [
+        "MYSCHEME-CVSAAKBAMRSANKLSAY",
+        "SEBI-SCORES",
+        "SAMADHAAN-LABOUR"
+      ],
+      "bm25_hit_rank": 3,
+      "hybrid_top5": [
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.0871,
+            "param2_semantic": 0.6482,
+            "bm25_lexical": 8.4801
+          }
+        },
+        {
+          "id": "MGNREGA",
+          "title": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+          "scores": {
+            "final": 1.0155,
+            "param2_semantic": 0.5885,
+            "bm25_lexical": 5.3201
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 0.9881,
+            "param2_semantic": 0.5727,
+            "bm25_lexical": 5.0388
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 0.9834,
+            "param2_semantic": 0.5696,
+            "bm25_lexical": 6.6087
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 0.9732,
+            "param2_semantic": 0.5687,
+            "bm25_lexical": 4.8932
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q07",
+      "lang": "Hinglish",
+      "category": "Business, Jobs & MSME",
+      "query": "chota kirana store kholne ke liye bina guarantee ka loan chahiye",
+      "expected_ids": [
+        "PM-MUDRA"
+      ],
+      "bm25_top3_ids": [
+        "GRUHA-LAKSHMI-KA",
+        "MYSCHEME-CVSAAKBAMRSANKLSAY",
+        "MYSCHEME-AGMSMERCGT"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.1866,
+            "param2_semantic": 0.7041,
+            "bm25_lexical": 3.8994
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.1782,
+            "param2_semantic": 0.6997,
+            "bm25_lexical": 3.9122
+          }
+        },
+        {
+          "id": "STAND-UP-INDIA",
+          "title": "Stand-Up India Scheme",
+          "scores": {
+            "final": 1.1379,
+            "param2_semantic": 0.679,
+            "bm25_lexical": 2.7187
+          }
+        },
+        {
+          "id": "MYSCHEME-6ISLBSE",
+          "title": "6% Interest Subsidy on Loans taken through Banks up to a Limit of Rs.5 Lakh for Self-Employment",
+          "scores": {
+            "final": 1.1256,
+            "param2_semantic": 0.6727,
+            "bm25_lexical": 2.4089
+          }
+        },
+        {
+          "id": "PMEGP",
+          "title": "Prime Minister's Employment Generation Programme (PMEGP)",
+          "scores": {
+            "final": 1.0925,
+            "param2_semantic": 0.6465,
+            "bm25_lexical": 2.9344
+          }
+        }
+      ],
+      "hybrid_hit_rank": 2,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "entrepreneur"
+        ]
+      }
+    },
+    {
+      "id": "q08",
+      "lang": "Hinglish",
+      "category": "Women & Child Welfare",
+      "query": "Maharashtra mein 25 saal ki mahila jiski family income 1.5 lakh hai usko 1500 mahina kaise milega?",
+      "expected_ids": [
+        "LADKI-BAHIN-MH"
+      ],
+      "bm25_top3_ids": [
+        "LADKI-BAHIN-MH",
+        "LAKSHMIR-BHANDAR-WB",
+        "AB-PMJAY"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.3447,
+            "param2_semantic": 0.722,
+            "bm25_lexical": 26.5272
+          }
+        },
+        {
+          "id": "KALAIGNAR-MAGALIR-TN",
+          "title": "Kalaignar Magalir Urimai Thittam (Tamil Nadu)",
+          "scores": {
+            "final": 1.1283,
+            "param2_semantic": 0.648,
+            "bm25_lexical": 10.2213
+          }
+        },
+        {
+          "id": "MYSCHEME-AABYM",
+          "title": "Aam Aadmi Bima Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.1268,
+            "param2_semantic": 0.6189,
+            "bm25_lexical": 10.6415
+          }
+        },
+        {
+          "id": "KANYA-SUMANGALA-UP",
+          "title": "Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)",
+          "scores": {
+            "final": 1.0669,
+            "param2_semantic": 0.648,
+            "bm25_lexical": 8.3897
+          }
+        },
+        {
+          "id": "MYSCHEME-IMSPESY",
+          "title": "Indira Mahila Shakti Udyam Protsahan Yojana",
+          "scores": {
+            "final": 1.0611,
+            "param2_semantic": 0.6322,
+            "bm25_lexical": 5.3257
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": 25,
+        "annual_income_inr": 150000,
+        "land_acres": null,
+        "state": "Maharashtra",
+        "occupations": [
+          "woman"
+        ]
+      }
+    },
+    {
+      "id": "q09",
+      "lang": "Tamil",
+      "category": "Health & Insurance",
+      "query": "ஏழை குடும்பங்களுக்கு மருத்துவமனையில் இலவச சிகிச்சை பெற 5 லட்சம் காப்பீடு திட்டம்",
+      "expected_ids": [
+        "AB-PMJAY"
+      ],
+      "bm25_top3_ids": [
+        "MYSCHEME-FARMER-INSURANCE",
+        "AB-PMJAY",
+        "MYSCHEME-EI-MESIFAI"
+      ],
+      "bm25_hit_rank": 2,
+      "hybrid_top5": [
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.1894,
+            "param2_semantic": 0.7486,
+            "bm25_lexical": 3.2329
+          }
+        },
+        {
+          "id": "MYSCHEME-FARMER-INSURANCE",
+          "title": "₹ 5 Lakh Insurance Cover To Farmers",
+          "scores": {
+            "final": 1.0846,
+            "param2_semantic": 0.6524,
+            "bm25_lexical": 3.4732
+          }
+        },
+        {
+          "id": "MYSCHEME-MCACISM-GIAPSCA",
+          "title": "“Medical Camps (Allopathy and Indian systems of Medicine)\" under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
+          "scores": {
+            "final": 1.0426,
+            "param2_semantic": 0.6403,
+            "bm25_lexical": 2.0401
+          }
+        },
+        {
+          "id": "PM-JAN-AUSHADHI",
+          "title": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+          "scores": {
+            "final": 1.0228,
+            "param2_semantic": 0.7002,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 0.9887,
+            "param2_semantic": 0.6118,
+            "bm25_lexical": 2.5021
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q10",
+      "lang": "Tamil",
+      "category": "Education & Students",
+      "query": "கல்லூரி படிப்பிற்கு மாணவர் உதவித்தொகை விண்ணப்பிப்பது எப்படி?",
+      "expected_ids": [
+        "NSP-SCHOLARSHIP"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.1535,
+            "param2_semantic": 0.667,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NSP-SCHOLARSHIP",
+          "title": "National Scholarship Portal (NSP) – Post-Matric & Merit-cum-Means Scholarships",
+          "scores": {
+            "final": 1.1481,
+            "param2_semantic": 0.6656,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-ABSY",
+          "title": "Aaws Bhatta Sahayata Yojana",
+          "scores": {
+            "final": 1.0273,
+            "param2_semantic": 0.6498,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-FREE-UG-STUDENTS-ONLY",
+          "title": "Freeship less than ₹1,00,000 (UG students only)",
+          "scores": {
+            "final": 1.0059,
+            "param2_semantic": 0.6334,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AASS",
+          "title": "Agriculture Academic Studies Scheme",
+          "scores": {
+            "final": 1.001,
+            "param2_semantic": 0.6333,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 2,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "student"
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "lang": "Tamil",
+      "category": "Business, Jobs & MSME",
+      "query": "தெருவோர வியாபாரிகளுக்கு குறைந்த வட்டியில் தொழில் கடன்",
+      "expected_ids": [
+        "PM-SVANIDHI"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.1702,
+            "param2_semantic": 0.7363,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.1167,
+            "param2_semantic": 0.6865,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-6ISLBSE",
+          "title": "6% Interest Subsidy on Loans taken through Banks up to a Limit of Rs.5 Lakh for Self-Employment",
+          "scores": {
+            "final": 0.9955,
+            "param2_semantic": 0.678,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 0.9932,
+            "param2_semantic": 0.6189,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "STAND-UP-INDIA",
+          "title": "Stand-Up India Scheme",
+          "scores": {
+            "final": 0.9851,
+            "param2_semantic": 0.6726,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q12",
+      "lang": "Telugu",
+      "category": "Business, Jobs & MSME",
+      "query": "చిన్న వ్యాపారం ప్రారంభించడానికి గ్యారంటీ లేని రుణం ఎక్కడ దొరుకుతుంది?",
+      "expected_ids": [
+        "PM-MUDRA"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 5,
+      "hybrid_top5": [
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.094,
+            "param2_semantic": 0.6585,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.0674,
+            "param2_semantic": 0.6439,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "STAND-UP-INDIA",
+          "title": "Stand-Up India Scheme",
+          "scores": {
+            "final": 0.9782,
+            "param2_semantic": 0.6557,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-IS-MESIFAI-VI",
+          "title": "Interest Subsidy (For Micro, Small, Medium and Large New Industries)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives",
+          "scores": {
+            "final": 0.9531,
+            "param2_semantic": 0.6406,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AGMSMECIS",
+          "title": "Aatmanirbhar Gujarat Scheme for assistance to MSMEs: Assistance of Capital Investment Subsidy to Micro enterprises",
+          "scores": {
+            "final": 0.947,
+            "param2_semantic": 0.6393,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q13",
+      "lang": "Telugu",
+      "category": "Citizen Legal Rights",
+      "query": "కోర్టు కేసు కోసం ఉచిత న్యాయవాది సహాయం ఎలా పొందాలి?",
+      "expected_ids": [
+        "NALSA-LEGAL-AID"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "NALSA-LEGAL-AID",
+          "title": "NALSA Free Legal Aid (Article 39A & Legal Services Authorities Act)",
+          "scores": {
+            "final": 1.1486,
+            "param2_semantic": 0.7298,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.0325,
+            "param2_semantic": 0.6217,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0198,
+            "param2_semantic": 0.6152,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 0.9768,
+            "param2_semantic": 0.5841,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AG",
+          "title": "Advocate Grant",
+          "scores": {
+            "final": 0.9528,
+            "param2_semantic": 0.6302,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q14",
+      "lang": "Bengali",
+      "category": "Education & Students",
+      "query": "কলেজে পড়ার জন্য সরকারি ছাত্রবৃত্তি বা স্কলারশিপ কীভাবে পাবো?",
+      "expected_ids": [
+        "NSP-SCHOLARSHIP"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "NSP-SCHOLARSHIP",
+          "title": "National Scholarship Portal (NSP) – Post-Matric & Merit-cum-Means Scholarships",
+          "scores": {
+            "final": 1.1019,
+            "param2_semantic": 0.674,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.0935,
+            "param2_semantic": 0.6723,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-YASASVI",
+          "title": "PM Young Achievers Scholarship Award Scheme (PM-YASASVI)",
+          "scores": {
+            "final": 0.9719,
+            "param2_semantic": 0.6545,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-ABSY",
+          "title": "Aaws Bhatta Sahayata Yojana",
+          "scores": {
+            "final": 0.9636,
+            "param2_semantic": 0.6511,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NMMS-SCHOLARSHIP",
+          "title": "National Means-cum-Merit Scholarship (NMMS)",
+          "scores": {
+            "final": 0.9511,
+            "param2_semantic": 0.6435,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q15",
+      "lang": "Bengali",
+      "category": "Pension & Workers",
+      "query": "অসংগঠিত শ্রমিকদের ৬০ বছর বয়সের পর মাসিক পেনশন প্রকল্প",
+      "expected_ids": [
+        "PM-SYM"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-SYM",
+          "title": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+          "scores": {
+            "final": 1.1656,
+            "param2_semantic": 0.7333,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMSBY",
+          "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "scores": {
+            "final": 1.0444,
+            "param2_semantic": 0.6473,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-CVSAAKBAMRSANKLSAY",
+          "title": "6 Varsh Se Adhik Aayu Ke Bahuviklang Aur Mansik Roop Se Aviksit Nisaktjan Ke Liye Sahayata Anudan Yojana",
+          "scores": {
+            "final": 1.0401,
+            "param2_semantic": 0.7175,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.0376,
+            "param2_semantic": 0.6494,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "APY-PENSION",
+          "title": "Atal Pension Yojana (APY)",
+          "scores": {
+            "final": 1.0175,
+            "param2_semantic": 0.7001,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q16",
+      "lang": "Marathi",
+      "category": "Pension & Workers",
+      "query": "असंघटित कामगारांसाठी वयाच्या ६० वर्षांनंतर दरमहा ३००० रुपये पेन्शन योजना",
+      "expected_ids": [
+        "PM-SYM"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-SYM",
+          "title": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+          "scores": {
+            "final": 1.2326,
+            "param2_semantic": 0.7402,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMSBY",
+          "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "scores": {
+            "final": 1.1259,
+            "param2_semantic": 0.6552,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.0965,
+            "param2_semantic": 0.6483,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "APY-PENSION",
+          "title": "Atal Pension Yojana (APY)",
+          "scores": {
+            "final": 1.0754,
+            "param2_semantic": 0.698,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ESIC-MEDICAL",
+          "title": "Employees' State Insurance Scheme (ESIC)",
+          "scores": {
+            "final": 1.0731,
+            "param2_semantic": 0.6455,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "worker"
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "lang": "Marathi",
+      "category": "Women & Child Welfare",
+      "query": "महाराष्ट्रातील महिलांना दरमहा १५०० रुपये आर्थिक मदत योजना",
+      "expected_ids": [
+        "LADKI-BAHIN-MH"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.3293,
+            "param2_semantic": 0.8039,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMMVY",
+          "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "scores": {
+            "final": 1.1454,
+            "param2_semantic": 0.6865,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KALAIGNAR-MAGALIR-TN",
+          "title": "Kalaignar Magalir Urimai Thittam (Tamil Nadu)",
+          "scores": {
+            "final": 1.0235,
+            "param2_semantic": 0.7209,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LAKHPATI-DIDI",
+          "title": "Lakhpati Didi Scheme (DAY-NRLM)",
+          "scores": {
+            "final": 1.0226,
+            "param2_semantic": 0.6727,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "GRUHA-LAKSHMI-KA",
+          "title": "Gruha Lakshmi Scheme (Karnataka)",
+          "scores": {
+            "final": 1.0126,
+            "param2_semantic": 0.7152,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": "Maharashtra",
+        "occupations": [
+          "woman"
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "lang": "Santali",
+      "category": "Agriculture & Farmers",
+      "query": "ᱪᱟᱥᱤ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱥᱚᱨᱠᱟᱨᱤ ᱴᱟᱠᱟ ᱟᱨ ᱪᱟᱥ ᱵᱤᱢᱟ ᱡᱚᱡᱚᱱᱟ",
+      "expected_ids": [
+        "PM-KISAN",
+        "PMFBY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.1445,
+            "param2_semantic": 0.7019,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMFBY",
+          "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+          "scores": {
+            "final": 1.1337,
+            "param2_semantic": 0.6982,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.0925,
+            "param2_semantic": 0.6897,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 1.0495,
+            "param2_semantic": 0.6443,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KSY",
+          "title": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY – Per Drop More Crop)",
+          "scores": {
+            "final": 1.0016,
+            "param2_semantic": 0.6414,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q19",
+      "lang": "Bodo",
+      "category": "Housing & Welfare",
+      "query": "गोरिब नखरनि थाखाय न' बानायनो सरकारी अनसुंथाय",
+      "expected_ids": [
+        "PM-AWAS-G"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 1.1638,
+            "param2_semantic": 0.7345,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-U",
+          "title": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+          "scores": {
+            "final": 1.0315,
+            "param2_semantic": 0.7089,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAY",
+          "title": "Abua Awas Yojana",
+          "scores": {
+            "final": 1.0142,
+            "param2_semantic": 0.6967,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 0.9961,
+            "param2_semantic": 0.6258,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAIAY",
+          "title": "Aawasiy Suvidha 1 – Indralok Aawasiy Yojana (Group Housing)",
+          "scores": {
+            "final": 0.9918,
+            "param2_semantic": 0.6793,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q20",
+      "lang": "English",
+      "category": "Citizen Legal Rights",
+      "query": "Bought a defective phone online and the seller refuses a refund, how do I file a consumer complaint?",
+      "expected_ids": [
+        "CONSUMER-EDAAKHIL"
+      ],
+      "bm25_top3_ids": [
+        "CONSUMER-EDAAKHIL",
+        "BNS-ZERO-FIR",
+        "SEBI-SCORES"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.1565,
+            "param2_semantic": 0.7138,
+            "bm25_lexical": 53.0018
+          }
+        },
+        {
+          "id": "SEBI-SCORES",
+          "title": "SEBI SCORES 2.0 (Investor Grievance Redressal)",
+          "scores": {
+            "final": 1.0226,
+            "param2_semantic": 0.599,
+            "bm25_lexical": 17.7256
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0021,
+            "param2_semantic": 0.5929,
+            "bm25_lexical": 11.7955
+          }
+        },
+        {
+          "id": "BNS-ZERO-FIR",
+          "title": "Right to Zero FIR & e-FIR under BNSS Section 173",
+          "scores": {
+            "final": 0.9608,
+            "param2_semantic": 0.5538,
+            "bm25_lexical": 21.3131
+          }
+        },
+        {
+          "id": "CYBER-1930",
+          "title": "National Cyber Crime Reporting Portal & Helpline 1930 (UPI / Financial Fraud)",
+          "scores": {
+            "final": 0.9391,
+            "param2_semantic": 0.6165,
+            "bm25_lexical": 9.3434
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q21",
+      "lang": "English",
+      "category": "Citizen Legal Rights",
+      "query": "Government office is delaying my ration card for 6 months, how can I demand status legally?",
+      "expected_ids": [
+        "RTI-ACT"
+      ],
+      "bm25_top3_ids": [
+        "RTI-ACT",
+        "ONORC-NFSA",
+        "MYSCHEME-AMS"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.1173,
+            "param2_semantic": 0.6747,
+            "bm25_lexical": 23.9083
+          }
+        },
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 1.0549,
+            "param2_semantic": 0.6194,
+            "bm25_lexical": 13.4656
+          }
+        },
+        {
+          "id": "MYSCHEME-CVSAAKBAMRSANKLSAY",
+          "title": "6 Varsh Se Adhik Aayu Ke Bahuviklang Aur Mansik Roop Se Aviksit Nisaktjan Ke Liye Sahayata Anudan Yojana",
+          "scores": {
+            "final": 0.8988,
+            "param2_semantic": 0.5814,
+            "bm25_lexical": 4.8652
+          }
+        },
+        {
+          "id": "GRUHA-LAKSHMI-KA",
+          "title": "Gruha Lakshmi Scheme (Karnataka)",
+          "scores": {
+            "final": 0.8974,
+            "param2_semantic": 0.5211,
+            "bm25_lexical": 6.7402
+          }
+        },
+        {
+          "id": "SENIOR-CITIZEN-ACT",
+          "title": "Maintenance and Welfare of Parents and Senior Citizens Act & Elder Line",
+          "scores": {
+            "final": 0.8827,
+            "param2_semantic": 0.5702,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q22",
+      "lang": "English",
+      "category": "Housing & Welfare",
+      "query": "Migrant worker living in another state wants subsidized rice and wheat using home ration card",
+      "expected_ids": [
+        "ONORC-NFSA"
+      ],
+      "bm25_top3_ids": [
+        "ONORC-NFSA",
+        "E-SHRAM",
+        "KCC"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 1.2703,
+            "param2_semantic": 0.7677,
+            "bm25_lexical": 67.7708
+          }
+        },
+        {
+          "id": "E-SHRAM",
+          "title": "e-Shram National Database for Unorganised Workers",
+          "scores": {
+            "final": 1.1004,
+            "param2_semantic": 0.6198,
+            "bm25_lexical": 18.3872
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0703,
+            "param2_semantic": 0.6085,
+            "bm25_lexical": 13.1678
+          }
+        },
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 1.0669,
+            "param2_semantic": 0.6349,
+            "bm25_lexical": 13.4396
+          }
+        },
+        {
+          "id": "GRUHA-LAKSHMI-KA",
+          "title": "Gruha Lakshmi Scheme (Karnataka)",
+          "scores": {
+            "final": 1.0064,
+            "param2_semantic": 0.6345,
+            "bm25_lexical": 9.5524
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "worker"
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "lang": "Hindi",
+      "category": "Women & Child Welfare",
+      "query": "मेरी बेटी 5 साल की है, उसकी पढ़ाई और शादी के लिए सरकारी बचत खाता खोलना है",
+      "expected_ids": [
+        "SUKANYA-SAMRIDDHI"
+      ],
+      "bm25_top3_ids": [
+        "MYSCHEME-FARMER-INSURANCE",
+        "AB-PMJAY",
+        "MYSCHEME-EI-MESIFAI"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "SUKANYA-SAMRIDDHI",
+          "title": "Sukanya Samriddhi Yojana (SSY)",
+          "scores": {
+            "final": 1.1248,
+            "param2_semantic": 0.6869,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.0068,
+            "param2_semantic": 0.6162,
+            "bm25_lexical": 2.5021
+          }
+        },
+        {
+          "id": "MYSCHEME-ABY",
+          "title": "Aapki Beti Yojana",
+          "scores": {
+            "final": 1.0059,
+            "param2_semantic": 0.6234,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KANYA-SUMANGALA-UP",
+          "title": "Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)",
+          "scores": {
+            "final": 0.9908,
+            "param2_semantic": 0.6183,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KALAIGNAR-MAGALIR-TN",
+          "title": "Kalaignar Magalir Urimai Thittam (Tamil Nadu)",
+          "scores": {
+            "final": 0.9466,
+            "param2_semantic": 0.593,
+            "bm25_lexical": 2.3937
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": 5,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "woman"
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "lang": "Hindi",
+      "category": "Women & Child Welfare",
+      "query": "गर्भवती महिला को पोषण के लिए सरकारी आर्थिक सहायता किस योजना में मिलती है?",
+      "expected_ids": [
+        "PMMVY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PMMVY",
+          "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "scores": {
+            "final": 1.1873,
+            "param2_semantic": 0.7035,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "JSY-JANANI",
+          "title": "Janani Suraksha Yojana (JSY)",
+          "scores": {
+            "final": 1.1362,
+            "param2_semantic": 0.6801,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "POSHAN-2",
+          "title": "Saksham Anganwadi and POSHAN 2.0",
+          "scores": {
+            "final": 1.0678,
+            "param2_semantic": 0.6853,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.0641,
+            "param2_semantic": 0.6267,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NIKSHAY-POSHAN",
+          "title": "Ni-kshay Poshan Yojana (TB Nutrition Support)",
+          "scores": {
+            "final": 1.0382,
+            "param2_semantic": 0.651,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "woman"
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "lang": "Gujarati",
+      "category": "Agriculture & Farmers",
+      "query": "ખેતી અને પશુપાલન માટે ઓછા વ્યાજે ટૂંકા ગાળાની લોન કયા કાર્ડથી મળે?",
+      "expected_ids": [
+        "KCC"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 3,
+      "hybrid_top5": [
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 1.1603,
+            "param2_semantic": 0.7214,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.0827,
+            "param2_semantic": 0.6525,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.043,
+            "param2_semantic": 0.6293,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.0103,
+            "param2_semantic": 0.6098,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 0.9852,
+            "param2_semantic": 0.61,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q26",
+      "lang": "Gujarati",
+      "category": "Pension & Workers",
+      "query": "બેંક ખાતામાંથી વર્ષે માત્ર ૨૦ રૂપિયામાં ૨ લાખનો અકસ્માત વીમો કેવી રીતે ઉતરાવવો?",
+      "expected_ids": [
+        "PMSBY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PMSBY",
+          "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "scores": {
+            "final": 1.1276,
+            "param2_semantic": 0.6968,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.0553,
+            "param2_semantic": 0.6284,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMJJBY",
+          "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+          "scores": {
+            "final": 1.0126,
+            "param2_semantic": 0.69,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 0.9562,
+            "param2_semantic": 0.5818,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SYM",
+          "title": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+          "scores": {
+            "final": 0.9406,
+            "param2_semantic": 0.5764,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q27",
+      "lang": "Gujarati",
+      "category": "Education & Students",
+      "query": "ટોચની કોલેજમાં પ્રવેશ મળ્યો છે, ગેરંટી વગર શિક્ષણ લોન માટે કઈ યોજના છે?",
+      "expected_ids": [
+        "PM-VIDYALAXMI"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.159,
+            "param2_semantic": 0.7325,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NSP-SCHOLARSHIP",
+          "title": "National Scholarship Portal (NSP) – Post-Matric & Merit-cum-Means Scholarships",
+          "scores": {
+            "final": 1.0414,
+            "param2_semantic": 0.6384,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AELSS",
+          "title": "Abhinandan Education Loan Subsidy Scheme",
+          "scores": {
+            "final": 0.999,
+            "param2_semantic": 0.6764,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-6ISLBSA",
+          "title": "6% Interest Subsidy on Loans taken through Banks for Study Abroad",
+          "scores": {
+            "final": 0.9642,
+            "param2_semantic": 0.6468,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 0.9617,
+            "param2_semantic": 0.5943,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q28",
+      "lang": "Gujarati",
+      "category": "Citizen Legal Rights",
+      "query": "મારા ખાતામાંથી ઓનલાઈન છેતરપિંડીથી પૈસા કપાઈ ગયા છે, તાત્કાલિક ફરિયાદ ક્યાં કરવી?",
+      "expected_ids": [
+        "CYBER-1930"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "CYBER-1930",
+          "title": "National Cyber Crime Reporting Portal & Helpline 1930 (UPI / Financial Fraud)",
+          "scores": {
+            "final": 1.1785,
+            "param2_semantic": 0.756,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.0321,
+            "param2_semantic": 0.6213,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0132,
+            "param2_semantic": 0.6086,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 0.9965,
+            "param2_semantic": 0.599,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 0.9671,
+            "param2_semantic": 0.6446,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q29",
+      "lang": "Kannada",
+      "category": "Business, Jobs & MSME",
+      "query": "ರಸ್ತೆ ಬದಿ ವ್ಯಾಪಾರ ಮಾಡುವವರಿಗೆ ಕಡಿಮೆ ಬಡ್ಡಿಯಲ್ಲಿ ಸರ್ಕಾರಿ ಸಾಲ ಹೇಗೆ ಸಿಗುತ್ತದೆ?",
+      "expected_ids": [
+        "PM-SVANIDHI"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.1137,
+            "param2_semantic": 0.6797,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.0768,
+            "param2_semantic": 0.6516,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 0.9803,
+            "param2_semantic": 0.599,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-6ISLBSE",
+          "title": "6% Interest Subsidy on Loans taken through Banks up to a Limit of Rs.5 Lakh for Self-Employment",
+          "scores": {
+            "final": 0.9747,
+            "param2_semantic": 0.6521,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-6ISLTVPB",
+          "title": "6% Interest Subsidy on Loans taken for Vehicle Purchase through Banks",
+          "scores": {
+            "final": 0.9384,
+            "param2_semantic": 0.6259,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q30",
+      "lang": "Kannada",
+      "category": "Housing & Welfare",
+      "query": "ಬೇರೆ ರಾಜ್ಯದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಿರುವಾಗ ನಮ್ಮ ಊರಿನ ರೇಷನ್ ಕಾರ್ಡ್‌ನಿಂದ ಅಕ್ಕಿ ಗೋಧಿ ಪಡೆಯುವುದು ಹೇಗೆ?",
+      "expected_ids": [
+        "ONORC-NFSA"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 1.1034,
+            "param2_semantic": 0.6869,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 0.9721,
+            "param2_semantic": 0.5674,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 0.9541,
+            "param2_semantic": 0.5541,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 0.9207,
+            "param2_semantic": 0.532,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MGNREGA",
+          "title": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+          "scores": {
+            "final": 0.8958,
+            "param2_semantic": 0.5732,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q31",
+      "lang": "Kannada",
+      "category": "Citizen Legal Rights",
+      "query": "ಬಡವರಿಗೆ ಮತ್ತು ಮಹಿಳೆಯರಿಗೆ ನ್ಯಾಯಾಲಯದಲ್ಲಿ ಉಚಿತ ವಕೀಲರ ನೆರವು ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?",
+      "expected_ids": [
+        "NALSA-LEGAL-AID"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "NALSA-LEGAL-AID",
+          "title": "NALSA Free Legal Aid (Article 39A & Legal Services Authorities Act)",
+          "scores": {
+            "final": 1.1484,
+            "param2_semantic": 0.7297,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0086,
+            "param2_semantic": 0.5991,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 0.9909,
+            "param2_semantic": 0.5899,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 0.9347,
+            "param2_semantic": 0.5551,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AG",
+          "title": "Advocate Grant",
+          "scores": {
+            "final": 0.934,
+            "param2_semantic": 0.6114,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q32",
+      "lang": "Kannada",
+      "category": "Agriculture & Farmers",
+      "query": "ಬರಗಾಲ ಮತ್ತು ಕೀಟಗಳಿಂದ ಬೆಳೆ ನಷ್ಟವಾದರೆ ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ ಹೇಗೆ ಪಡೆಯುವುದು?",
+      "expected_ids": [
+        "PMFBY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 2,
+      "hybrid_top5": [
+        {
+          "id": "PMFBY",
+          "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+          "scores": {
+            "final": 1.1494,
+            "param2_semantic": 0.7087,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.0634,
+            "param2_semantic": 0.6501,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AIGUK",
+          "title": "Agricultural Investment Grant (in Case of Crop Damage of 33% or More)",
+          "scores": {
+            "final": 1.0136,
+            "param2_semantic": 0.691,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.0077,
+            "param2_semantic": 0.6366,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-FARMER-INSURANCE",
+          "title": "₹ 5 Lakh Insurance Cover To Farmers",
+          "scores": {
+            "final": 0.9879,
+            "param2_semantic": 0.6705,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q33",
+      "lang": "Malayalam",
+      "category": "Health & Insurance",
+      "query": "70 വയസ്സിന് മുകളിലുള്ള മുതിർന്ന പൗരന്മാർക്ക് 5 ലക്ഷം രൂപയുടെ സൗജന്യ ചികിത്സാ പദ്ധതി ഏതാണ്?",
+      "expected_ids": [
+        "AB-PMJAY"
+      ],
+      "bm25_top3_ids": [
+        "AB-PMJAY",
+        "PMSBY",
+        "RERA-HOMEBUYER"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.1536,
+            "param2_semantic": 0.711,
+            "bm25_lexical": 8.7091
+          }
+        },
+        {
+          "id": "MYSCHEME-MCACISM-GIAPSCA",
+          "title": "“Medical Camps (Allopathy and Indian systems of Medicine)\" under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
+          "scores": {
+            "final": 1.0662,
+            "param2_semantic": 0.6634,
+            "bm25_lexical": 2.0401
+          }
+        },
+        {
+          "id": "PMSBY",
+          "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "scores": {
+            "final": 1.0259,
+            "param2_semantic": 0.61,
+            "bm25_lexical": 5.784
+          }
+        },
+        {
+          "id": "PM-JAN-AUSHADHI",
+          "title": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+          "scores": {
+            "final": 0.9914,
+            "param2_semantic": 0.6688,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-HFTA-GIAPSCA",
+          "title": "“Home for the Aged\" under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
+          "scores": {
+            "final": 0.9832,
+            "param2_semantic": 0.6027,
+            "bm25_lexical": 2.0401
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q34",
+      "lang": "Malayalam",
+      "category": "Women & Child Welfare",
+      "query": "പെൺകുട്ടിയുടെ ഉന്നത വിദ്യാഭ്യാസത്തിനും വിവാഹത്തിനുമായി സർക്കാർ നിക്ഷേപ പദ്ധതി ഏതാണ്?",
+      "expected_ids": [
+        "SUKANYA-SAMRIDDHI"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "SUKANYA-SAMRIDDHI",
+          "title": "Sukanya Samriddhi Yojana (SSY)",
+          "scores": {
+            "final": 1.0925,
+            "param2_semantic": 0.6727,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.0829,
+            "param2_semantic": 0.6668,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.0608,
+            "param2_semantic": 0.6608,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMMVY",
+          "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "scores": {
+            "final": 1.0173,
+            "param2_semantic": 0.6315,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KANYA-SUMANGALA-UP",
+          "title": "Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)",
+          "scores": {
+            "final": 1.0143,
+            "param2_semantic": 0.6864,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q35",
+      "lang": "Malayalam",
+      "category": "Citizen Legal Rights",
+      "query": "ഓൺലൈനിൽ വാങ്ങിയ സാധനം കേടായാൽ പണം തിരികെ കിട്ടാൻ എവിടെ പരാതി നൽകണം?",
+      "expected_ids": [
+        "CONSUMER-EDAAKHIL"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.1055,
+            "param2_semantic": 0.6843,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CYBER-1930",
+          "title": "National Cyber Crime Reporting Portal & Helpline 1930 (UPI / Financial Fraud)",
+          "scores": {
+            "final": 1.02,
+            "param2_semantic": 0.608,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 0.9867,
+            "param2_semantic": 0.5821,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 0.9584,
+            "param2_semantic": 0.5656,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 0.9395,
+            "param2_semantic": 0.6169,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q36",
+      "lang": "Malayalam",
+      "category": "Pension & Workers",
+      "query": "അസംഘടിത മേഖലയിലെ തൊഴിലാളികൾക്ക് 60 വയസ്സിന് ശേഷം പ്രതിമാസ പെൻഷൻ ലഭിക്കുന്ന പദ്ധതി",
+      "expected_ids": [
+        "PM-SYM"
+      ],
+      "bm25_top3_ids": [
+        "MYSCHEME-DA-60ADA",
+        "APY-PENSION",
+        "SENIOR-CITIZEN-ACT"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "APY-PENSION",
+          "title": "Atal Pension Yojana (APY)",
+          "scores": {
+            "final": 1.1242,
+            "param2_semantic": 0.6938,
+            "bm25_lexical": 3.1076
+          }
+        },
+        {
+          "id": "MYSCHEME-DA-60ADA",
+          "title": "60% and above Disability Allowances",
+          "scores": {
+            "final": 1.0835,
+            "param2_semantic": 0.6611,
+            "bm25_lexical": 3.2692
+          }
+        },
+        {
+          "id": "PM-SYM",
+          "title": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+          "scores": {
+            "final": 1.0686,
+            "param2_semantic": 0.7408,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SENIOR-CITIZEN-ACT",
+          "title": "Maintenance and Welfare of Parents and Senior Citizens Act & Elder Line",
+          "scores": {
+            "final": 1.0606,
+            "param2_semantic": 0.6509,
+            "bm25_lexical": 2.951
+          }
+        },
+        {
+          "id": "MYSCHEME-CVSAAKBAMRSANKLSAY",
+          "title": "6 Varsh Se Adhik Aayu Ke Bahuviklang Aur Mansik Roop Se Aviksit Nisaktjan Ke Liye Sahayata Anudan Yojana",
+          "scores": {
+            "final": 1.0429,
+            "param2_semantic": 0.7204,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 3,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q37",
+      "lang": "Odia",
+      "category": "Agriculture & Farmers",
+      "query": "ଚାଷୀଙ୍କୁ ବର୍ଷକୁ ୬୦୦୦ ଟଙ୍କା ସରକାରୀ ସହାୟତା କେଉଁ ଯୋଜନାରେ ମିଳେ?",
+      "expected_ids": [
+        "PM-KISAN"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.1434,
+            "param2_semantic": 0.7008,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.0602,
+            "param2_semantic": 0.6573,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMFBY",
+          "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+          "scores": {
+            "final": 1.0499,
+            "param2_semantic": 0.6339,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AGRASP",
+          "title": "AGR-61 Agro Service Providers for the Purpose of Making Farming More Profitable With the Help of Farm Mechanization",
+          "scores": {
+            "final": 0.9939,
+            "param2_semantic": 0.6713,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KSY",
+          "title": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY – Per Drop More Crop)",
+          "scores": {
+            "final": 0.9865,
+            "param2_semantic": 0.6184,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q38",
+      "lang": "Odia",
+      "category": "Housing & Welfare",
+      "query": "ଗାଁରେ ମାଟି ଘର ଭାଙ୍ଗି ପକ୍କା ଘର ତିଆରି କରିବା ପାଇଁ ସରକାରୀ ସହାୟତା କିପରି ମିଳିବ?",
+      "expected_ids": [
+        "PM-AWAS-G"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 1.133,
+            "param2_semantic": 0.7037,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-U",
+          "title": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+          "scores": {
+            "final": 0.9927,
+            "param2_semantic": 0.6701,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAY",
+          "title": "Abua Awas Yojana",
+          "scores": {
+            "final": 0.9754,
+            "param2_semantic": 0.6579,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAIAY",
+          "title": "Aawasiy Suvidha 1 – Indralok Aawasiy Yojana (Group Housing)",
+          "scores": {
+            "final": 0.955,
+            "param2_semantic": 0.6425,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NALSA-LEGAL-AID",
+          "title": "NALSA Free Legal Aid (Article 39A & Legal Services Authorities Act)",
+          "scores": {
+            "final": 0.9542,
+            "param2_semantic": 0.5893,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q39",
+      "lang": "Odia",
+      "category": "Women & Child Welfare",
+      "query": "ଗର୍ଭବତୀ ମହିଳାଙ୍କୁ ପୋଷଣ ଓ ଚିକିତ୍ସା ପାଇଁ ସରକାରୀ ଆର୍ଥିକ ସହାୟତା କେମିତି ମିଳିବ?",
+      "expected_ids": [
+        "PMMVY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PMMVY",
+          "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "scores": {
+            "final": 1.0875,
+            "param2_semantic": 0.6637,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "JSY-JANANI",
+          "title": "Janani Suraksha Yojana (JSY)",
+          "scores": {
+            "final": 1.0605,
+            "param2_semantic": 0.6592,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.046,
+            "param2_semantic": 0.6241,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NIKSHAY-POSHAN",
+          "title": "Ni-kshay Poshan Yojana (TB Nutrition Support)",
+          "scores": {
+            "final": 0.9979,
+            "param2_semantic": 0.6199,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 0.9931,
+            "param2_semantic": 0.6157,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q40",
+      "lang": "Odia",
+      "category": "Citizen Legal Rights",
+      "query": "ସରକାରୀ ଅଫିସରେ ମୋର ପେନସନ ଓ କାଗଜପତ୍ର ୬ ମାସ ହେଲା ଅଟକି ରହିଛି, କେମିତି ଜବାବ ମାଗିବି?",
+      "expected_ids": [
+        "RTI-ACT"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.046,
+            "param2_semantic": 0.6364,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.0207,
+            "param2_semantic": 0.6185,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SYM",
+          "title": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+          "scores": {
+            "final": 1.0047,
+            "param2_semantic": 0.5925,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-CVSAAKBAMRSANKLSAY",
+          "title": "6 Varsh Se Adhik Aayu Ke Bahuviklang Aur Mansik Roop Se Aviksit Nisaktjan Ke Liye Sahayata Anudan Yojana",
+          "scores": {
+            "final": 0.9904,
+            "param2_semantic": 0.6626,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SENIOR-CITIZEN-ACT",
+          "title": "Maintenance and Welfare of Parents and Senior Citizens Act & Elder Line",
+          "scores": {
+            "final": 0.9771,
+            "param2_semantic": 0.6546,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q41",
+      "lang": "Punjabi",
+      "category": "Agriculture & Farmers",
+      "query": "ਖੇਤੀ ਅਤੇ ਡੇਅਰੀ ਦੇ ਕੰਮ ਲਈ ਘੱਟ ਵਿਆਜ 'ਤੇ ਸਰਕਾਰੀ ਕਰਜ਼ਾ ਕਿਸ ਕਾਰਡ ਰਾਹੀਂ ਮਿਲਦਾ ਹੈ?",
+      "expected_ids": [
+        "KCC"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 3,
+      "hybrid_top5": [
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 1.1351,
+            "param2_semantic": 0.6961,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.0725,
+            "param2_semantic": 0.6422,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.0382,
+            "param2_semantic": 0.6205,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.0159,
+            "param2_semantic": 0.6228,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.0158,
+            "param2_semantic": 0.6156,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q42",
+      "lang": "Punjabi",
+      "category": "Citizen Legal Rights",
+      "query": "ਫੈਕਟਰੀ ਮਾਲਕ ਨੇ 2 ਮਹੀਨੇ ਦੀ ਤਨਖਾਹ ਨਹੀਂ ਦਿੱਤੀ, ਮਜ਼ਦੂਰ ਸ਼ਿਕਾਇਤ ਕਿੱਥੇ ਦਰਜ ਕਰਵਾਈਏ?",
+      "expected_ids": [
+        "SAMADHAAN-LABOUR"
+      ],
+      "bm25_top3_ids": [
+        "POSHAN-2",
+        "PMJJBY",
+        "MYSCHEME-ADTWIP"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.0079,
+            "param2_semantic": 0.68,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-EI-MESIFAI",
+          "title": "Employment Incentive\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries",
+          "scores": {
+            "final": 0.938,
+            "param2_semantic": 0.5611,
+            "bm25_lexical": 2.2608
+          }
+        },
+        {
+          "id": "MGNREGA",
+          "title": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+          "scores": {
+            "final": 0.9223,
+            "param2_semantic": 0.5997,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-MSASY",
+          "title": "Mukhyamantri Shramik Aujaar Sahayata Yojana",
+          "scores": {
+            "final": 0.9064,
+            "param2_semantic": 0.589,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 0.8988,
+            "param2_semantic": 0.5863,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q43",
+      "lang": "Punjabi",
+      "category": "Pension & Workers",
+      "query": "ਸਾਲ ਦੇ ਸਿਰਫ਼ 20 ਰੁਪਏ ਵਿੱਚ 2 ਲੱਖ ਰੁਪਏ ਦਾ ਹਾਦਸਾ ਬੀਮਾ ਕਿਵੇਂ ਕਰਵਾਈਏ?",
+      "expected_ids": [
+        "PMSBY"
+      ],
+      "bm25_top3_ids": [
+        "PMSBY",
+        "MYSCHEME-SELOANWOMEN",
+        "MYSCHEME-EI-MESIFAI"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PMSBY",
+          "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "scores": {
+            "final": 1.1225,
+            "param2_semantic": 0.6798,
+            "bm25_lexical": 7.7933
+          }
+        },
+        {
+          "id": "PMJJBY",
+          "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+          "scores": {
+            "final": 1.0829,
+            "param2_semantic": 0.6603,
+            "bm25_lexical": 2.8715
+          }
+        },
+        {
+          "id": "MYSCHEME-ARS",
+          "title": "Accident Relief Scheme",
+          "scores": {
+            "final": 1.0388,
+            "param2_semantic": 0.6184,
+            "bm25_lexical": 3.0378
+          }
+        },
+        {
+          "id": "MYSCHEME-ADBS-PBAOCWWB",
+          "title": "Accidental Death Benefit Scheme (PBAOCWWB)",
+          "scores": {
+            "final": 0.9516,
+            "param2_semantic": 0.5784,
+            "bm25_lexical": 2.1926
+          }
+        },
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 0.9225,
+            "param2_semantic": 0.61,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q44",
+      "lang": "Punjabi",
+      "category": "Education & Students",
+      "query": "ਕਾਲਜ ਦੀ ਪੜ੍ਹਾਈ ਲਈ ਗਰੀਬ ਅਤੇ ਘੱਟਗਿਣਤੀ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਵਜ਼ੀਫ਼ਾ ਕਿਵੇਂ ਮਿਲੇਗਾ?",
+      "expected_ids": [
+        "NSP-SCHOLARSHIP"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.1043,
+            "param2_semantic": 0.6779,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NSP-SCHOLARSHIP",
+          "title": "National Scholarship Portal (NSP) – Post-Matric & Merit-cum-Means Scholarships",
+          "scores": {
+            "final": 1.0639,
+            "param2_semantic": 0.6464,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-ABSY",
+          "title": "Aaws Bhatta Sahayata Yojana",
+          "scores": {
+            "final": 0.9794,
+            "param2_semantic": 0.6568,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NMMS-SCHOLARSHIP",
+          "title": "National Means-cum-Merit Scholarship (NMMS)",
+          "scores": {
+            "final": 0.9509,
+            "param2_semantic": 0.6384,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-YASASVI",
+          "title": "PM Young Achievers Scholarship Award Scheme (PM-YASASVI)",
+          "scores": {
+            "final": 0.9445,
+            "param2_semantic": 0.6368,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 2,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q45",
+      "lang": "Santali",
+      "category": "Housing & Welfare",
+      "query": "ᱟᱹᱛᱩ ᱨᱮ ᱨᱮᱸᱜᱮᱡ ᱜᱷᱟᱨᱚᱸᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱯᱟᱠᱟ ᱚᱲᱟᱜ ᱵᱮᱱᱟᱣ ᱥᱚᱨᱠᱟᱨᱤ ᱜᱚᱲᱚ",
+      "expected_ids": [
+        "PM-AWAS-G"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 1.1574,
+            "param2_semantic": 0.7281,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-U",
+          "title": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+          "scores": {
+            "final": 1.0272,
+            "param2_semantic": 0.7047,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAY",
+          "title": "Abua Awas Yojana",
+          "scores": {
+            "final": 1.0119,
+            "param2_semantic": 0.6944,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 1.0029,
+            "param2_semantic": 0.6326,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AAIAY",
+          "title": "Aawasiy Suvidha 1 – Indralok Aawasiy Yojana (Group Housing)",
+          "scores": {
+            "final": 0.99,
+            "param2_semantic": 0.6775,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q46",
+      "lang": "Santali",
+      "category": "Health & Insurance",
+      "query": "ᱦᱟᱥᱯᱟᱛᱟᱞ ᱨᱮ ᱕ ᱞᱟᱠᱷ ᱴᱟᱠᱟ ᱫᱷᱟᱹᱵᱤᱡ ᱯᱷᱨᱤ ᱨᱟᱱ ᱠᱟᱨᱰ ᱪᱮᱫ ᱞᱮᱠᱟᱛᱮ ᱧᱟᱢᱚᱜᱼᱟ?",
+      "expected_ids": [
+        "AB-PMJAY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 4,
+      "hybrid_top5": [
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.1023,
+            "param2_semantic": 0.6704,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-JAN-AUSHADHI",
+          "title": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+          "scores": {
+            "final": 1.085,
+            "param2_semantic": 0.6757,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ABHA-DIGITAL-HEALTH",
+          "title": "Ayushman Bharat Digital Mission (ABHA Health ID)",
+          "scores": {
+            "final": 1.0039,
+            "param2_semantic": 0.6157,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NIKSHAY-POSHAN",
+          "title": "Ni-kshay Poshan Yojana (TB Nutrition Support)",
+          "scores": {
+            "final": 0.9955,
+            "param2_semantic": 0.613,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 0.9788,
+            "param2_semantic": 0.5917,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q47",
+      "lang": "Bodo",
+      "category": "Agriculture & Farmers",
+      "query": "आबादारिफोरनो बोसोराव ६००० रां सरकारी मदद माबोरै मोनगोन?",
+      "expected_ids": [
+        "PM-KISAN"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.1683,
+            "param2_semantic": 0.7256,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.0767,
+            "param2_semantic": 0.6739,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMFBY",
+          "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+          "scores": {
+            "final": 1.0365,
+            "param2_semantic": 0.6379,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "MYSCHEME-AGRASP",
+          "title": "AGR-61 Agro Service Providers for the Purpose of Making Farming More Profitable With the Help of Farm Mechanization",
+          "scores": {
+            "final": 1.0243,
+            "param2_semantic": 0.7017,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KSY",
+          "title": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY – Per Drop More Crop)",
+          "scores": {
+            "final": 0.9998,
+            "param2_semantic": 0.6357,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q48",
+      "lang": "Bodo",
+      "category": "Women & Child Welfare",
+      "query": "गोरबोआव थानाय आयजोफोरनो सरकारी रां मदद आरो आदार",
+      "expected_ids": [
+        "PMMVY"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PMMVY",
+          "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "scores": {
+            "final": 1.1517,
+            "param2_semantic": 0.728,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "JSY-JANANI",
+          "title": "Janani Suraksha Yojana (JSY)",
+          "scores": {
+            "final": 1.1049,
+            "param2_semantic": 0.7037,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 1.0587,
+            "param2_semantic": 0.6635,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "POSHAN-2",
+          "title": "Saksham Anganwadi and POSHAN 2.0",
+          "scores": {
+            "final": 1.0046,
+            "param2_semantic": 0.6871,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "GRUHA-LAKSHMI-KA",
+          "title": "Gruha Lakshmi Scheme (Karnataka)",
+          "scores": {
+            "final": 0.9884,
+            "param2_semantic": 0.6759,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q49",
+      "lang": "Hinglish",
+      "category": "Education & Students",
+      "query": "top NIRF college mein admission mila hai, bina guarantee education loan aur interest subsidy kaise milegi?",
+      "expected_ids": [
+        "PM-VIDYALAXMI"
+      ],
+      "bm25_top3_ids": [
+        "PM-VIDYALAXMI",
+        "PM-YASASVI",
+        "BIHAR-STUDENT-CREDIT"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.2142,
+            "param2_semantic": 0.7116,
+            "bm25_lexical": 35.0039
+          }
+        },
+        {
+          "id": "NSP-SCHOLARSHIP",
+          "title": "National Scholarship Portal (NSP) – Post-Matric & Merit-cum-Means Scholarships",
+          "scores": {
+            "final": 1.1523,
+            "param2_semantic": 0.6739,
+            "bm25_lexical": 8.0796
+          }
+        },
+        {
+          "id": "MYSCHEME-AELSS",
+          "title": "Abhinandan Education Loan Subsidy Scheme",
+          "scores": {
+            "final": 1.1325,
+            "param2_semantic": 0.6571,
+            "bm25_lexical": 8.8052
+          }
+        },
+        {
+          "id": "MYSCHEME-6ISLBSA",
+          "title": "6% Interest Subsidy on Loans taken through Banks for Study Abroad",
+          "scores": {
+            "final": 1.1166,
+            "param2_semantic": 0.6395,
+            "bm25_lexical": 11.4166
+          }
+        },
+        {
+          "id": "BIHAR-STUDENT-CREDIT",
+          "title": "Bihar Student Credit Card Yojana (BSCC)",
+          "scores": {
+            "final": 1.0745,
+            "param2_semantic": 0.6135,
+            "bm25_lexical": 12.9393
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "student",
+          "entrepreneur"
+        ]
+      }
+    },
+    {
+      "id": "q50",
+      "lang": "Hinglish",
+      "category": "Pension & Workers",
+      "query": "bank account se har saal 20 rupay katne wala 2 lakh accident insurance kaise chalu kare?",
+      "expected_ids": [
+        "PMSBY"
+      ],
+      "bm25_top3_ids": [
+        "PMSBY",
+        "PMJDY",
+        "PMJJBY"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PMSBY",
+          "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "scores": {
+            "final": 1.1521,
+            "param2_semantic": 0.7095,
+            "bm25_lexical": 29.428
+          }
+        },
+        {
+          "id": "PMJJBY",
+          "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+          "scores": {
+            "final": 1.1314,
+            "param2_semantic": 0.6977,
+            "bm25_lexical": 18.5603
+          }
+        },
+        {
+          "id": "MYSCHEME-ARS",
+          "title": "Accident Relief Scheme",
+          "scores": {
+            "final": 1.0673,
+            "param2_semantic": 0.6498,
+            "bm25_lexical": 8.2678
+          }
+        },
+        {
+          "id": "PMJDY",
+          "title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+          "scores": {
+            "final": 1.056,
+            "param2_semantic": 0.6354,
+            "bm25_lexical": 26.1449
+          }
+        },
+        {
+          "id": "AB-PMJAY",
+          "title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+          "scores": {
+            "final": 1.0502,
+            "param2_semantic": 0.6362,
+            "bm25_lexical": 8.4249
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": 200000,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q51",
+      "lang": "Hinglish",
+      "category": "Agriculture & Farmers",
+      "query": "kheti aur dairy ke liye kam byaj par kisan credit card kaise banwaye?",
+      "expected_ids": [
+        "KCC"
+      ],
+      "bm25_top3_ids": [
+        "KCC",
+        "MYSCHEME-CVSAAKBAMRSANKLSAY",
+        "BIHAR-STUDENT-CREDIT"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 1.268,
+            "param2_semantic": 0.7654,
+            "bm25_lexical": 27.176
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 1.1768,
+            "param2_semantic": 0.6916,
+            "bm25_lexical": 7.9976
+          }
+        },
+        {
+          "id": "PM-KUSUM",
+          "title": "Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)",
+          "scores": {
+            "final": 1.1753,
+            "param2_semantic": 0.6941,
+            "bm25_lexical": 5.1407
+          }
+        },
+        {
+          "id": "PKVY",
+          "title": "Paramparagat Krishi Vikas Yojana (PKVY)",
+          "scores": {
+            "final": 1.126,
+            "param2_semantic": 0.6585,
+            "bm25_lexical": 6.9551
+          }
+        },
+        {
+          "id": "SOIL-HEALTH-CARD",
+          "title": "Soil Health Card Scheme",
+          "scores": {
+            "final": 1.1106,
+            "param2_semantic": 0.6513,
+            "bm25_lexical": 10.9357
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "farmer"
+        ]
+      }
+    },
+    {
+      "id": "q52",
+      "lang": "Hinglish",
+      "category": "Citizen Legal Rights",
+      "query": "court case ladne ke liye paise nahi hai, free sarkari vakil kaise milega?",
+      "expected_ids": [
+        "NALSA-LEGAL-AID"
+      ],
+      "bm25_top3_ids": [
+        "NALSA-LEGAL-AID",
+        "MYSCHEME-CVSAAKBAMRSANKLSAY",
+        "MYSCHEME-SKHVC"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "NALSA-LEGAL-AID",
+          "title": "NALSA Free Legal Aid (Article 39A & Legal Services Authorities Act)",
+          "scores": {
+            "final": 1.1491,
+            "param2_semantic": 0.7065,
+            "bm25_lexical": 13.0297
+          }
+        },
+        {
+          "id": "MYSCHEME-AG",
+          "title": "Advocate Grant",
+          "scores": {
+            "final": 0.9549,
+            "param2_semantic": 0.6323,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 0.9489,
+            "param2_semantic": 0.6315,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 0.94,
+            "param2_semantic": 0.5687,
+            "bm25_lexical": 2.8634
+          }
+        },
+        {
+          "id": "MYSCHEME-CVSAAKBAMRSANKLSAY",
+          "title": "6 Varsh Se Adhik Aayu Ke Bahuviklang Aur Mansik Roop Se Aviksit Nisaktjan Ke Liye Sahayata Anudan Yojana",
+          "scores": {
+            "final": 0.9273,
+            "param2_semantic": 0.5366,
+            "bm25_lexical": 11.8528
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q53",
+      "lang": "Hindi",
+      "category": "Business, Jobs & MSME",
+      "query": "सड़क किनारे ठेला लगाने वाले को बिना गारंटी सस्ता सरकारी कर्ज कैसे मिलता है?",
+      "expected_ids": [
+        "PM-SVANIDHI"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 1.0985,
+            "param2_semantic": 0.6646,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.0493,
+            "param2_semantic": 0.619,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "KCC",
+          "title": "Kisan Credit Card (KCC)",
+          "scores": {
+            "final": 0.9704,
+            "param2_semantic": 0.5736,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 0.9454,
+            "param2_semantic": 0.5716,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 0.9411,
+            "param2_semantic": 0.5693,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q54",
+      "lang": "Hindi",
+      "category": "Housing & Welfare",
+      "query": "मैं बिहार से दिल्ली काम करने आया हूँ, यहाँ अपने पुराने राशन कार्ड से सस्ता अनाज कैसे लूँ?",
+      "expected_ids": [
+        "ONORC-NFSA"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 1.1157,
+            "param2_semantic": 0.6992,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-AWAS-G",
+          "title": "Pradhan Mantri Awaas Yojana – Gramin & Urban (PMAY)",
+          "scores": {
+            "final": 1.0074,
+            "param2_semantic": 0.5885,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SVANIDHI",
+          "title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "scores": {
+            "final": 0.9943,
+            "param2_semantic": 0.5806,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-KISAN",
+          "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "scores": {
+            "final": 0.9938,
+            "param2_semantic": 0.5761,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 0.9669,
+            "param2_semantic": 0.5694,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q55",
+      "lang": "Hindi",
+      "category": "Citizen Legal Rights",
+      "query": "ठेकेदार ने तीन महीने की मजदूरी रोक ली है, श्रम विभाग में ऑनलाइन शिकायत कहाँ करूँ?",
+      "expected_ids": [
+        "SAMADHAAN-LABOUR"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.209,
+            "param2_semantic": 0.7314,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0528,
+            "param2_semantic": 0.593,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-SYM",
+          "title": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+          "scores": {
+            "final": 1.0215,
+            "param2_semantic": 0.5713,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.0014,
+            "param2_semantic": 0.5956,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "E-SHRAM",
+          "title": "e-Shram National Database for Unorganised Workers",
+          "scores": {
+            "final": 0.9946,
+            "param2_semantic": 0.612,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "worker"
+        ]
+      }
+    },
+    {
+      "id": "q56",
+      "lang": "Tamil",
+      "category": "Citizen Legal Rights",
+      "query": "என் வங்கி கணக்கில் இருந்து ஆன்லைன் மோசடி மூலம் பணம் திருடப்பட்டுவிட்டது, உடனே புகார் செய்வது எப்படி?",
+      "expected_ids": [
+        "CYBER-1930"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "CYBER-1930",
+          "title": "National Cyber Crime Reporting Portal & Helpline 1930 (UPI / Financial Fraud)",
+          "scores": {
+            "final": 1.1651,
+            "param2_semantic": 0.7427,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.0086,
+            "param2_semantic": 0.5978,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 0.9667,
+            "param2_semantic": 0.5645,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 0.9661,
+            "param2_semantic": 0.6435,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 0.9564,
+            "param2_semantic": 0.5566,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q57",
+      "lang": "Telugu",
+      "category": "Women & Child Welfare",
+      "query": "కూతురు చదువు మరియు పెళ్లి కోసం ప్రభుత్వ పొదుపు ఖాతా ఎలా తెరవాలి?",
+      "expected_ids": [
+        "SUKANYA-SAMRIDDHI"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "SUKANYA-SAMRIDDHI",
+          "title": "Sukanya Samriddhi Yojana (SSY)",
+          "scores": {
+            "final": 1.1091,
+            "param2_semantic": 0.684,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PM-VIDYALAXMI",
+          "title": "PM-Vidyalaxmi Education Loan Scheme",
+          "scores": {
+            "final": 1.0193,
+            "param2_semantic": 0.6177,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "LADKI-BAHIN-MH",
+          "title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+          "scores": {
+            "final": 0.9949,
+            "param2_semantic": 0.6133,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "PMMVY",
+          "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "scores": {
+            "final": 0.9906,
+            "param2_semantic": 0.6048,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NSP-SCHOLARSHIP",
+          "title": "National Scholarship Portal (NSP) – Post-Matric & Merit-cum-Means Scholarships",
+          "scores": {
+            "final": 0.9749,
+            "param2_semantic": 0.6009,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q58",
+      "lang": "Bengali",
+      "category": "Citizen Legal Rights",
+      "query": "অনলাইনে কেনা জিনিস খারাপ বেরিয়েছে আর কোম্পানি টাকা ফেরত দিচ্ছে না, কোথায় অভিযোগ করবো?",
+      "expected_ids": [
+        "CONSUMER-EDAAKHIL"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 1.1268,
+            "param2_semantic": 0.7056,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.01,
+            "param2_semantic": 0.6004,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CYBER-1930",
+          "title": "National Cyber Crime Reporting Portal & Helpline 1930 (UPI / Financial Fraud)",
+          "scores": {
+            "final": 1.0035,
+            "param2_semantic": 0.5964,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 0.9706,
+            "param2_semantic": 0.5779,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "RBI-OMBUDSMAN",
+          "title": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+          "scores": {
+            "final": 0.944,
+            "param2_semantic": 0.6214,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q59",
+      "lang": "Marathi",
+      "category": "Citizen Legal Rights",
+      "query": "सरकारी कार्यालयात माझे काम सहा महिन्यांपासून अडकले आहे, माहिती अधिकाराखाली जाब कसा विचारावा?",
+      "expected_ids": [
+        "RTI-ACT"
+      ],
+      "bm25_top3_ids": [
+        "PM-KISAN",
+        "PMFBY",
+        "KCC"
+      ],
+      "bm25_hit_rank": null,
+      "hybrid_top5": [
+        {
+          "id": "RTI-ACT",
+          "title": "Right to Information (RTI) Act, 2005 & CPGRAMS Public Grievance Portal",
+          "scores": {
+            "final": 1.0831,
+            "param2_semantic": 0.6631,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "SAMADHAAN-LABOUR",
+          "title": "SAMADHAN Portal & Payment of Wages / Minimum Wages Act Protection",
+          "scores": {
+            "final": 1.0448,
+            "param2_semantic": 0.6325,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "NALSA-LEGAL-AID",
+          "title": "NALSA Free Legal Aid (Article 39A & Legal Services Authorities Act)",
+          "scores": {
+            "final": 0.9958,
+            "param2_semantic": 0.5924,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "CONSUMER-EDAAKHIL",
+          "title": "Consumer Protection Act 2019 & E-Jagriti / National Consumer Helpline (1915)",
+          "scores": {
+            "final": 0.9632,
+            "param2_semantic": 0.5714,
+            "bm25_lexical": 0.0
+          }
+        },
+        {
+          "id": "ONORC-NFSA",
+          "title": "One Nation One Ration Card (ONORC) & National Food Security Act (NFSA)",
+          "scores": {
+            "final": 0.9215,
+            "param2_semantic": 0.5512,
+            "bm25_lexical": 0.0
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": []
+      }
+    },
+    {
+      "id": "q60",
+      "lang": "English",
+      "category": "Business, Jobs & MSME",
+      "query": "I want to start a small tailoring unit and need a micro-business loan without collateral",
+      "expected_ids": [
+        "PM-MUDRA"
+      ],
+      "bm25_top3_ids": [
+        "PM-MUDRA",
+        "MYSCHEME-IS-MESIFAI-VI",
+        "MYSCHEME-ITPP-MESIFAI-SA-MSME"
+      ],
+      "bm25_hit_rank": 1,
+      "hybrid_top5": [
+        {
+          "id": "PM-MUDRA",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "scores": {
+            "final": 1.2302,
+            "param2_semantic": 0.7276,
+            "bm25_lexical": 24.3914
+          }
+        },
+        {
+          "id": "MYSCHEME-FASUSEIAHSRI-MP",
+          "title": "'Financial Assistance for Setting Up of Sales Emporia by Industrial Associations, Handicrafts Societies and Recognized Institutions' under 'Marketing And Publicity'",
+          "scores": {
+            "final": 1.1474,
+            "param2_semantic": 0.6925,
+            "bm25_lexical": 13.3165
+          }
+        },
+        {
+          "id": "MYSCHEME-IS-MESIFAI",
+          "title": "Interest Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries",
+          "scores": {
+            "final": 1.1302,
+            "param2_semantic": 0.6792,
+            "bm25_lexical": 13.5996
+          }
+        },
+        {
+          "id": "MYSCHEME-IS-MESIFAI-VI",
+          "title": "Interest Subsidy (For Micro, Small, Medium and Large New Industries)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives",
+          "scores": {
+            "final": 1.1236,
+            "param2_semantic": 0.669,
+            "bm25_lexical": 20.6779
+          }
+        },
+        {
+          "id": "MYSCHEME-RSSEEHMSIE-MP",
+          "title": "'Rent Subsidy for Sales Emporia Established by Handicrafts / Micro & Small Industries Emporium' under 'Marketing And Publicity'",
+          "scores": {
+            "final": 1.1174,
+            "param2_semantic": 0.6716,
+            "bm25_lexical": 15.8633
+          }
+        }
+      ],
+      "hybrid_hit_rank": 1,
+      "extracted_slots": {
+        "age": null,
+        "annual_income_inr": null,
+        "land_acres": null,
+        "state": null,
+        "occupations": [
+          "entrepreneur"
+        ]
+      }
+    }
+  ]
+}

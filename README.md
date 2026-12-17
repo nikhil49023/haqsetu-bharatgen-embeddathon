@@ -61,9 +61,21 @@ python -m evaluation.run_eval
 
 ---
 
-## 5. Languages Tested & Evaluation
-- **Languages/Scripts:** Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, Santali (Ol Chiki), Bodo, English.
-- **Evaluation Suite:** See `evaluation/eval_queries.json`, `evaluation/run_eval.py`, and `evaluation/results.md`.
+## 5. Languages Tested & Quantitative Evaluation
+- **14 Languages/Scripts Tested:** Bengali, Bodo, English, Gujarati, Hindi, Hinglish, Kannada, Malayalam, Marathi, Odia, Punjabi, Santali (Ol Chiki), Tamil, Telugu.
+- **Corpus:** **314 verified Central/State schemes & citizen legal rights** (`src/data/corpus.json` + pre-computed `src/data/corpus_embeddings.npz`).
+- **Evaluation Suite:** `evaluation/eval_queries.json` (60 natural citizen queries), `evaluation/run_eval.py`, `evaluation/results.md` (Overall, 14-Language, 8-Category, and External Rival benchmarks), and `evaluation/outputs.json` (full query-by-query outputs).
+
+| Method | Recall@1 (%) | Recall@5 (%) | MRR@5 | Mean Latency |
+| :--- | :---: | :---: | :---: | :---: |
+| `bm25` *(Keyword Baseline)* | 26.7% | 41.7% | 0.324 | 0.7 ms |
+| `param2_256` *(Matryoshka 256-d)* | 71.7% | 91.7% | 0.801 | 1349.5 ms *(cold)* |
+| `param2_2048` *(Single Instruction)* | 91.7% | 98.3% | 0.950 | 2.3 ms *(cached; ~919 ms cold)* |
+| **`hybrid`** *(HaqSetu Multi-Instr + Funnel + RRF)* | **93.3%** | **100.0%** | **0.964** | 1216.3 ms *(2.9 ms cached)* |
+
+- **Head-to-Head vs. External Multilingual Rivals** *(benchmarked offline outside `src/`; zero rival code bundled)*: `HaqSetu Hybrid` (`93.3% R@1 / 100.0% R@5 / 0.964 MRR@5`) outperforms `intfloat/multilingual-e5-large` (`71.7% / 83.3% / 0.763`, Santali `0.000`, Bodo `0.111`), `minishlab/potion-multilingual-128M` (`46.7% / 66.7% / 0.541`), `paraphrase-multilingual-MiniLM-L12-v2` (`38.3% / 53.3% / 0.444`), and `all-MiniLM-L6-v2` (`8.3% / 20.0% / 0.119`) on the exact same 60 queries & 314 schemes. Even BharatGen's `Param2-256d` Matryoshka slice (`0.801 MRR@5`) outperforms full `multilingual-e5-large` (`0.763`).
+- **10/14 Languages at 1.000 MRR@5:** Hindi (`0.222 → 1.000`), Telugu (`0.067 → 1.000`), Bengali (`0.000 → 1.000`), Marathi (`0.000 → 1.000`), Gujarati (`0.083 → 1.000`), Kannada (`0.125 → 1.000`), Santali (`0.417 → 1.000`), Bodo (`0.333 → 1.000`), Odia (`0.250 → 1.000`), English (`1.000`).
+- **Extras:** Jury pitch deck at [`extra/HaqSetu_Presentation.pptx`](extra/HaqSetu_Presentation.pptx), demo screenshots (`extra/demo_desktop.png`, `extra/demo_mobile.png`), submission guide at [`extra/DEMO_AND_SUBMISSION_GUIDE.md`](extra/DEMO_AND_SUBMISSION_GUIDE.md), and compliance report at [`extra/COMPLIANCE_AUDIT.md`](extra/COMPLIANCE_AUDIT.md).
 
 ---
 
